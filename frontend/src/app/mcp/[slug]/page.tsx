@@ -6,19 +6,19 @@ import { BreadcrumbNavigation, Container } from "@/components/layout/page-parts"
 import { InstallTabs } from "@/components/mcp/install-tabs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { absoluteUrl } from "@/config/site";
-import { MCP_CATEGORIES, MCP_UPDATED, mcpConfigs, mcpServer, mcpServers, relatedMcp } from "@/content/mcp";
+import { MCP_CATEGORIES, MCP_UPDATED, findMcp, loadMcp, mcpConfigs, mcpServers, relatedMcp } from "@/content/mcp";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+export const revalidate = 300;
 export const generateStaticParams = () => mcpServers().map((s) => ({ slug: s.slug }));
 
 const YEAR = MCP_UPDATED.slice(0, 4);
 const TRANSPORT_LABEL = { stdio: "Local (stdio)", http: "Remote (Streamable HTTP)", sse: "Remote (SSE)" } as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = mcpServer((await params).slug);
+  const s = findMcp(await loadMcp(), (await params).slug);
   if (!s) return {};
   const remote = s.transports.includes("http") || s.transports.includes("sse");
   return pageMetadata({
@@ -30,11 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function McpServerPage({ params }: Props) {
-  const s = mcpServer((await params).slug);
+  const all = await loadMcp();
+  const s = findMcp(all, (await params).slug);
   if (!s) notFound();
   const cat = MCP_CATEGORIES[s.category];
   const configs = mcpConfigs(s);
-  const related = relatedMcp(s);
+  const related = relatedMcp(s, all);
   const crumbs = [{ name: "Home", path: "/" }, { name: "MCP servers", path: "/mcp" }, { name: cat.name, path: `/mcp/category/${s.category}` }, { name: `${s.name} MCP`, path: `/mcp/${s.slug}` }];
   const faq = [
     ...s.faq,

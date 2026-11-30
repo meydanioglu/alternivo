@@ -62,7 +62,8 @@ public sealed record AdminSubmissionRow(
     DateTimeOffset? BadgeMissingSince = null,
     DateTimeOffset? BadgeHiddenAt = null,
     string? LogoUrl = null,
-    IReadOnlyList<string>? ScreenshotUrls = null);
+    IReadOnlyList<string>? ScreenshotUrls = null,
+    string? McpDetails = null);
 
 public sealed record AdminRelationshipRow(
     Guid Id,

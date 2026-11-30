@@ -1,6 +1,6 @@
 import { BEST_PAGES } from "@/content/best-pages";
 import { GUIDES } from "@/content/guides";
-import { MCP_UPDATED, mcpCategoriesInUse, mcpServers } from "@/content/mcp";
+import { MCP_UPDATED, loadMcp, mcpCategoriesInUse } from "@/content/mcp";
 import { publishedSolutions } from "@/content/solutions/pages";
 import { COMPARE_TARGETS, canonicalPair } from "@/content/keyword-targets";
 import { api } from "@/lib/api/client";
@@ -19,8 +19,9 @@ async function keywordEntries() {
   const entries: { path: string; lastModified?: string }[] = [{ path: "/best" }, { path: "/guides" }];
   for (const g of GUIDES) entries.push({ path: `/guides/${g.slug}`, lastModified: g.updated });
   for (const path of ["/mcp", "/mcp/claude-code", "/mcp/what-is-mcp"]) entries.push({ path, lastModified: MCP_UPDATED });
-  for (const c of mcpCategoriesInUse()) entries.push({ path: `/mcp/category/${c.slug}`, lastModified: MCP_UPDATED });
-  for (const m of mcpServers()) entries.push({ path: `/mcp/${m.slug}`, lastModified: MCP_UPDATED });
+  const mcp = await loadMcp();
+  for (const c of mcpCategoriesInUse(mcp)) entries.push({ path: `/mcp/category/${c.slug}`, lastModified: MCP_UPDATED });
+  for (const m of mcp) entries.push({ path: `/mcp/${m.slug}`, lastModified: MCP_UPDATED });
   // Sequential on purpose: each list loads several products, and fanning out 80 lists at once floods the API.
   for (const p of BEST_PAGES) if ((await loadBest(p)).indexable) entries.push({ path: `/best/${p.slug}` });
   const solutions = publishedSolutions().filter((p) => solutionIndexable(p));

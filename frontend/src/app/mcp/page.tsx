@@ -4,17 +4,20 @@ import { BreadcrumbNavigation, Container } from "@/components/layout/page-parts"
 import { McpServerGrid } from "@/components/mcp/server-list";
 import { JsonLd } from "@/components/seo/json-ld";
 import { absoluteUrl } from "@/config/site";
-import { MCP_UPDATED, mcpCategoriesInUse, mcpServers } from "@/content/mcp";
+import { MCP_UPDATED, loadMcp, mcpCategoriesInUse } from "@/content/mcp";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 const YEAR = MCP_UPDATED.slice(0, 4);
-const count = () => mcpServers().length;
+export const revalidate = 300;
 
-export const metadata: Metadata = pageMetadata({
-  title: `MCP Server Directory: ${count()} Model Context Protocol Servers (${YEAR})`,
-  description: `Browse ${count()} MCP servers for Claude, Cursor and VS Code, from GitHub, Notion and Figma to Postgres and Playwright. Setup commands, tools and official status for each.`,
+export async function generateMetadata(): Promise<Metadata> {
+  const count = (await loadMcp()).length;
+  return pageMetadata({
+  title: `MCP Server Directory: ${count} Model Context Protocol Servers (${YEAR})`,
+  description: `Browse ${count} MCP servers for Claude, Cursor and VS Code, from GitHub, Notion and Figma to Postgres and Playwright. Setup commands, tools and official status for each.`,
   path: "/mcp",
-});
+  });
+}
 
 const FAQ = [
   { question: "What is an MCP server?", answer: "An MCP server is a small program that exposes tools, data or prompts to an AI assistant through the Model Context Protocol, an open standard. Once connected, the assistant can call the server's tools, for example to open a GitHub issue or query a database." },
@@ -23,9 +26,9 @@ const FAQ = [
   { question: "What does “official” mean in this directory?", answer: "Official servers are maintained by the company behind the product, or are reference servers from the Model Context Protocol project. Community servers are maintained by independent developers." },
 ];
 
-export default function McpIndexPage() {
-  const servers = mcpServers();
-  const cats = mcpCategoriesInUse();
+export default async function McpIndexPage() {
+  const servers = await loadMcp();
+  const cats = mcpCategoriesInUse(servers);
   const official = servers.filter((s) => s.official);
   return (
     <Container className="py-6">
@@ -70,7 +73,7 @@ export default function McpIndexPage() {
           ))}
         </div>
         <p className="mt-6 text-sm text-muted">
-          Built an MCP server? <Link href="/submit" className="text-accent hover:underline">Submit it</Link> to be listed.
+          Built an MCP server? <Link href="/submit/mcp" className="text-accent hover:underline">List it in the directory</Link>.
         </p>
       </section>
 

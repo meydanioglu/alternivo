@@ -130,6 +130,7 @@ export default async function SoftwarePage({ params }: Props) {
   const { slug } = await params;
   const app = await load(slug);
   const s = app.summary;
+  const mcp = await mcpForApp(s.slug);
   const category = app.categories[0];
   const topAlternative = app.topAlternatives[0];
   // Approved editorial FAQ first, then data-driven answers that cover a different question.
@@ -345,7 +346,7 @@ export default async function SoftwarePage({ params }: Props) {
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <Facts app={app} />
-            {[mcpForApp(s.slug)].filter((m) => m !== undefined).map((m) => (
+            {mcp && [mcp].map((m) => (
               <Link key={m.slug} href={`/mcp/${m.slug}`} className="mt-3 block rounded-[10px] border border-border bg-surface p-4 text-sm hover:border-foreground/20">
                 <span className="block font-semibold">{m.name} MCP Server</span>
                 <span className="mt-1 block text-muted">Connect {s.name} to Claude, Cursor or VS Code. Setup and tools →</span>

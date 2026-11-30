@@ -114,6 +114,39 @@ export async function updateProfileAction(_: FormState, form: FormData): Promise
 
 // ---------- Submissions ----------
 
+/** MCP listing fields as the JSON stored on the submission; adds field errors for anything invalid. */
+function readMcpDetails(form: FormData, fieldErrors: Record<string, string>): string | null {
+  const url = (k: string) => {
+    const v = text(form, k);
+    if (v && !/^https:\/\/\S+\.\S+/.test(v)) fieldErrors[k] = "Use a full https:// address.";
+    return v || null;
+  };
+  const category = text(form, "mcpCategory");
+  if (!category) fieldErrors.mcpCategory = "Choose a category.";
+  const repo = url("mcpRepo");
+  const docs = url("mcpDocs");
+  const remoteUrl = url("mcpRemote");
+  const claudeCode = text(form, "mcpClaudeCode") || null;
+  if (claudeCode && !claudeCode.startsWith("claude mcp add")) fieldErrors.mcpClaudeCode = "Start with: claude mcp add";
+  let json: unknown = null;
+  const rawJson = text(form, "mcpJson");
+  if (rawJson) {
+    try {
+      json = JSON.parse(rawJson);
+      if (!json || typeof json !== "object" || !("mcpServers" in json)) fieldErrors.mcpJson = "Paste a JSON object with an mcpServers key.";
+    } catch {
+      fieldErrors.mcpJson = "This is not valid JSON.";
+    }
+  }
+  if (!claudeCode && !json && !remoteUrl) fieldErrors.mcpClaudeCode = "Add a Claude Code command, a local config or a remote URL.";
+  const tools = text(form, "mcpTools").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, 40).map((l) => {
+    const i = l.indexOf(":");
+    return i > 0 ? { name: l.slice(0, i).trim().slice(0, 80), description: l.slice(i + 1).trim().slice(0, 300) } : { name: l.slice(0, 80), description: "" };
+  });
+  if (tools.length === 0) fieldErrors.mcpTools = "List at least one tool.";
+  return JSON.stringify({ category, repo, docs, remoteUrl, transports: list(form, "mcpTransports"), auth: text(form, "mcpAuth").slice(0, 200) || null, claudeCode, json, tools });
+}
+
 export async function submitProductAction(_: FormState, form: FormData): Promise<FormState> {
   const name = text(form, "name");
   const websiteUrl = text(form, "websiteUrl");
@@ -124,6 +157,7 @@ export async function submitProductAction(_: FormState, form: FormData): Promise
   if (!/^https?:\/\/\S+\.\S+/.test(websiteUrl)) fieldErrors.websiteUrl = "Enter the full website address, starting with https://";
   if (tagline.length < 10 || tagline.length > 120) fieldErrors.tagline = "Use 10–120 characters.";
   if (description.length < 30) fieldErrors.description = "Describe the product in at least 30 characters.";
+  const mcpDetails = text(form, "kind") === "mcp" ? readMcpDetails(form, fieldErrors) : null;
   if (Object.keys(fieldErrors).length > 0) return { fieldErrors };
 
   // The first line of the description becomes the short description on approval.
@@ -144,6 +178,7 @@ export async function submitProductAction(_: FormState, form: FormData): Promise
         screenshotUrls: list(form, "screenshotUrls").slice(0, 8),
         logoUrl: text(form, "logoUrl") || null,
         suggestedAlternatives: commaList(text(form, "alternatives")).map((s) => s.toLowerCase()).slice(0, 10),
+        mcpDetails,
       },
     }));
   } catch (error) {

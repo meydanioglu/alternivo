@@ -325,6 +325,7 @@ internal sealed class SubmissionConfiguration : IEntityTypeConfiguration<Submiss
         b.Property(x => x.LicenseSlug).HasMaxLength(60);
         b.Property(x => x.ModeratorNote).HasMaxLength(2000);
         b.Property(x => x.InternalNote).HasMaxLength(2000);
+        b.Property(x => x.McpDetails).HasColumnType("jsonb");
         b.HasOne<AppUser>().WithMany().HasForeignKey(x => x.SubmittedByUserId).OnDelete(DeleteBehavior.Cascade);
         b.HasIndex(x => new { x.Status, x.CreatedAt });
         b.HasIndex(x => x.SubmittedByUserId);

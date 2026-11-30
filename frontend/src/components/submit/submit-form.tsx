@@ -5,6 +5,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { type FormState, submitProductAction } from "@/app/actions";
 import { CheckboxGroup, Field, FormMessage, Select, SubmitButton, TextArea, TextInput } from "@/components/forms/form-kit";
 import { ImageDrop } from "@/components/submit/image-drop";
+import { McpFields } from "@/components/mcp/mcp-fields";
 import { buttonClass } from "@/components/ui/styles";
 
 const PRICING = [
@@ -26,7 +27,7 @@ const LICENSES = [
   { value: "source-available", label: "Source available" },
 ];
 
-function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+function Step({ n, title, children }: { n: number | string; title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-[10px] border border-border bg-surface p-5 sm:p-6">
       <h2 className="mb-5 flex items-center gap-3 text-base font-semibold">
@@ -122,7 +123,9 @@ function PaymentDialog({ open, price, pending, onClose, onConfirm }: {
   );
 }
 
-export function SubmitForm({ categories, platforms, fastReviewAvailable = false, fastReviewPrice = "$5" }: {
+export function SubmitForm({ categories, platforms, fastReviewAvailable = false, fastReviewPrice = "$5", mcp = false }: {
+  /** MCP server listing: adds the MCP details step. */
+  mcp?: boolean;
   fastReviewAvailable?: boolean;
   fastReviewPrice?: string;
   categories: { slug: string; name: string }[];
@@ -171,6 +174,12 @@ export function SubmitForm({ categories, platforms, fastReviewAvailable = false,
           <TextArea name="description" required minLength={30} maxLength={2800} rows={6} error={e.description} />
         </Field>
       </Step>
+
+      {mcp && (
+        <Step n="+" title="MCP server">
+          <McpFields errors={e} />
+        </Step>
+      )}
 
       <Step n={2} title="Logo & screenshots">
         <ImageDrop name="logoUrl" label="Logo" hint="Square PNG, JPG, WebP or GIF, up to 5 MB" max={1} />

@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
 
         services.AddScoped<CatalogService>();
+        services.AddScoped<Discovery.Application.Mcp.McpListingService>();
         services.AddScoped<TaxonomyService>();
         services.AddScoped<HomeService>();
         services.AddScoped<LaunchService>();

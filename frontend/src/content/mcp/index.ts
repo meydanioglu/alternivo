@@ -1,48 +1,85 @@
+import { api, type McpListing } from "@/lib/api/client";
 import data from "./servers.json";
+import { MCP_CATEGORIES } from "./categories";
 import type { McpCategorySlug, McpServer } from "./types";
+
+export { MCP_CATEGORIES } from "./categories";
 
 export type { McpServer, McpCategorySlug } from "./types";
 
 /** Date the directory data was last reviewed against each server's README and docs. */
 export const MCP_UPDATED = "2026-11-30";
 
-export const MCP_CATEGORIES: Record<McpCategorySlug, { name: string; title: string; intro: string }> = {
-  "developer-tools": { name: "Developer tools", title: "Developer Tools", intro: "Servers that let an AI assistant work with code hosting, issue trackers, testing frameworks and developer docs." },
-  databases: { name: "Databases", title: "Database", intro: "Servers that let an AI assistant inspect schemas, run queries and manage data in SQL and NoSQL databases." },
-  "cloud-devops": { name: "Cloud & DevOps", title: "Cloud & DevOps", intro: "Servers for cloud platforms, infrastructure as code, containers and deployment pipelines." },
-  "browser-automation": { name: "Browser automation", title: "Browser Automation", intro: "Servers that drive a real browser so an assistant can open pages, click, fill forms, take screenshots and test web apps." },
-  productivity: { name: "Productivity", title: "Productivity", intro: "Servers for notes, documents, project management, automation platforms and workplace suites." },
-  design: { name: "Design & 3D", title: "Design & 3D", intro: "Servers that connect assistants to design files, 3D tools and game engines." },
-  "data-analytics": { name: "Data & analytics", title: "Data & Analytics", intro: "Servers for data warehouses, BI models and analytics engineering." },
-  "search-web": { name: "Search & web data", title: "Search & Web Scraping", intro: "Servers that give assistants live web search, page fetching and structured scraping." },
-  communication: { name: "Communication", title: "Communication", intro: "Servers for team chat, email and messaging." },
-  "crm-sales": { name: "CRM & sales", title: "CRM & Sales", intro: "Servers that read and update CRM records, deals and customer data." },
-  "payments-commerce": { name: "Payments & commerce", title: "Payments & E-commerce", intro: "Servers for payment platforms and online stores." },
-  "ai-memory": { name: "Core & memory", title: "Core Utility", intro: "General-purpose reference servers: file access, fetching URLs, persistent memory, reasoning and time." },
-  observability: { name: "Observability", title: "Observability & Monitoring", intro: "Servers for error tracking, dashboards, logs and code quality." },
-  security: { name: "Security", title: "Security", intro: "Servers for identity, access and security tooling." },
-  "smart-home": { name: "Smart home", title: "Smart Home", intro: "Servers that let assistants control and query smart-home systems." },
-  finance: { name: "Finance", title: "Finance", intro: "Servers for financial data and trading platforms." },
-};
 
-const SERVERS = (data as McpServer[]).slice().sort((a, b) => a.name.localeCompare(b.name));
+const CURATED = (data as McpServer[]).slice().sort((a, b) => a.name.localeCompare(b.name));
+const TRANSPORTS = new Set(["stdio", "http", "sse"]);
+const str = (v: unknown, max = 2000) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 
-export const mcpServers = () => SERVERS;
-export const mcpServer = (slug: string) => SERVERS.find((s) => s.slug === slug);
-export const mcpByCategory = (c: McpCategorySlug) => SERVERS.filter((s) => s.category === c);
-export const mcpForApp = (appSlug: string) => SERVERS.find((s) => s.appSlug === appSlug);
+/** Maps an approved maker listing (submission + its app) to a directory entry. */
+function fromListing(l: McpListing): McpServer | null {
+  let d: Record<string, unknown>;
+  try { d = JSON.parse(l.mcpDetails); } catch { return null; }
+  const category = (str(d.category) ?? "developer-tools") as McpCategorySlug;
+  if (!(category in MCP_CATEGORIES)) return null;
+  const tools = Array.isArray(d.tools) ? d.tools.flatMap((t) => (t && typeof t === "object" && str((t as Record<string, unknown>).name, 80) ? [{ name: str((t as Record<string, unknown>).name, 80)!, description: str((t as Record<string, unknown>).description, 300) ?? "" }] : [])).slice(0, 40) : [];
+  const json = d.json && typeof d.json === "object" && (d.json as { mcpServers?: unknown }).mcpServers ? (d.json as McpServer["install"]["json"]) : undefined;
+  const remote = str(d.remoteUrl, 500);
+  const paragraphs = (l.description ?? l.shortDescription).split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).slice(0, 6);
+  return {
+    slug: l.slug,
+    name: l.name,
+    publisher: l.name,
+    official: false,
+    category,
+    summary: l.shortDescription,
+    description: paragraphs,
+    repo: str(d.repo, 500),
+    docs: str(d.docs, 500) ?? l.websiteUrl,
+    remoteUrl: remote,
+    transports: (Array.isArray(d.transports) ? d.transports.filter((t): t is "stdio" | "http" | "sse" => typeof t === "string" && TRANSPORTS.has(t)) : []),
+    auth: str(d.auth, 200) ?? "See the docs",
+    install: { claudeCode: str(d.claudeCode, 500) ?? undefined, json, remote: remote ?? undefined },
+    tools,
+    requirements: [],
+    license: str(d.license, 80),
+    appSlug: l.slug,
+    faq: [],
+  };
+}
+
+/** Curated entries plus approved maker listings (curated wins on a slug clash). */
+export async function loadMcp(): Promise<McpServer[]> {
+  let listed: McpServer[] = [];
+  try {
+    listed = (await api.mcpListings()).map(fromListing).filter((s): s is McpServer => s !== null);
+  } catch {
+    listed = [];
+  }
+  const taken = new Set(CURATED.map((s) => s.slug));
+  return [...CURATED, ...listed.filter((s) => !taken.has(s.slug) && !RESERVED.has(s.slug))].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const RESERVED = new Set(["claude-code", "what-is-mcp", "category"]);
+
+export const mcpServers = () => CURATED;
+export const mcpServer = (slug: string) => CURATED.find((s) => s.slug === slug);
+export const findMcp = (list: McpServer[], slug: string) => list.find((s) => s.slug === slug);
+export const mcpByCategory = (c: McpCategorySlug, list: McpServer[] = CURATED) => list.filter((s) => s.category === c);
+export async function mcpForApp(appSlug: string) {
+  return (await loadMcp()).find((s) => s.appSlug === appSlug);
+}
 
 /** Categories with at least this many servers get their own indexable page. */
 export const MIN_CATEGORY_SERVERS = 2;
-export const mcpCategoriesInUse = () =>
+export const mcpCategoriesInUse = (list: McpServer[] = CURATED) =>
   (Object.keys(MCP_CATEGORIES) as McpCategorySlug[])
-    .map((slug) => ({ slug, ...MCP_CATEGORIES[slug], count: mcpByCategory(slug).length }))
+    .map((slug) => ({ slug, ...MCP_CATEGORIES[slug], count: mcpByCategory(slug, list).length }))
     .filter((c) => c.count > 0)
     .sort((a, b) => b.count - a.count);
 
 /** Same category first, then official servers, excluding the current one. */
-export function relatedMcp(server: McpServer, n = 6) {
-  return SERVERS.filter((s) => s.slug !== server.slug)
+export function relatedMcp(server: McpServer, list: McpServer[] = CURATED, n = 6) {
+  return list.filter((s) => s.slug !== server.slug)
     .sort((a, b) => Number(b.category === server.category) - Number(a.category === server.category) || Number(b.official) - Number(a.official))
     .slice(0, n);
 }

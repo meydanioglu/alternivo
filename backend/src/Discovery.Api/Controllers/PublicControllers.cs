@@ -173,3 +173,14 @@ public sealed class AnalyticsController(PanelService panel, HttpCurrentUser curr
         return NoContent();
     }
 }
+
+[ApiController]
+[Route("api/v1/mcp")]
+[Produces("application/json")]
+public sealed class McpListingsController(Discovery.Application.Mcp.McpListingService listings) : ControllerBase
+{
+    /// <summary>Approved maker-submitted MCP servers.</summary>
+    [HttpGet("listings")]
+    [ResponseCache(Duration = 120, Location = ResponseCacheLocation.Any)]
+    public Task<IReadOnlyList<Discovery.Application.Mcp.McpListingDto>> List(CancellationToken ct) => listings.ListAsync(ct);
+}

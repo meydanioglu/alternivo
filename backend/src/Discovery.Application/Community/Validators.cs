@@ -40,6 +40,24 @@ public sealed class CreateSubmissionValidator : AbstractValidator<CreateSubmissi
         RuleFor(s => s.SuggestedAlternatives)
             .Must(a => a is null || (a.Length <= 10 && a.All(Slugs.IsValid)))
             .WithMessage("Invalid alternatives.");
+        RuleFor(s => s.McpDetails)
+            .Must(IsJsonObject)
+            .WithMessage("MCP details must be a JSON object of at most 20,000 characters.");
+    }
+
+    private static bool IsJsonObject(string? json)
+    {
+        if (json is null) return true;
+        if (json.Length > 20_000) return false;
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            return doc.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return false;
+        }
     }
 
     /// <summary>Files uploaded through the submission media endpoint, or an external public image link.</summary>

@@ -104,6 +104,8 @@ public class Submission : Entity
     public DateTimeOffset? ReviewStartedAt { get; set; }
     /// <summary>Moderators only; never shown to the submitter.</summary>
     public string? InternalNote { get; set; }
+    /// <summary>Set for MCP server listings: the maker's MCP details as JSON (repo, install, transports, tools...). Approved ones appear in the /mcp directory.</summary>
+    public string? McpDetails { get; set; }
 }
 
 public class Report : Entity

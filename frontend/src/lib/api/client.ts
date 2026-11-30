@@ -95,6 +95,7 @@ export const api = {
   category: (slug: string) => get<CategoryDetail>(`/api/v1/categories/${enc(slug)}`, { tags: ["categories"] }),
 
   platforms: () => get<PlatformRef[]>("/api/v1/platforms", { revalidate: 3600 }),
+  mcpListings: () => get<McpListing[]>("/api/v1/mcp/listings", { revalidate: 300, tags: ["mcp"] }),
 
   compare: (pair: string) => get<Compare>(`/api/v1/compare/${enc(pair)}`),
 
@@ -124,6 +125,8 @@ export const api = {
     }
   },
 };
+
+export type McpListing = { slug: string; name: string; shortDescription: string; description: string | null; websiteUrl: string | null; logoUrl: string | null; mcpDetails: string; approvedAt: string | null };
 
 export const apiBaseUrl = API_URL;
 export const apiInternalKey = INTERNAL_KEY;

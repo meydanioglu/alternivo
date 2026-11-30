@@ -8,7 +8,7 @@ import { api } from "@/lib/api/client";
 import { userApi } from "@/lib/auth/session";
 
 interface Detail {
-  submission: SubmissionData & { possibleDuplicateApplicationId: string | null; createdAt: string; logoUrl?: string | null; screenshotUrls?: string[] | null };
+  submission: SubmissionData & { possibleDuplicateApplicationId: string | null; createdAt: string; logoUrl?: string | null; screenshotUrls?: string[] | null; mcpDetails?: string | null };
   submitter: { email: string; displayName: string | null; handle: string | null; createdAt: string } | null;
   duplicateSlug: string | null;
 }
@@ -84,6 +84,13 @@ export default async function SubmissionDetailPage({ params }: Props) {
           </div>
         )}
       </div>
+
+      {s.mcpDetails && (
+        <div className="mb-5 rounded-xl border border-accent/40 bg-surface p-4 text-sm">
+          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted">MCP sunucusu (onayda /mcp dizinine eklenir)</p>
+          <pre className="max-h-96 overflow-auto whitespace-pre-wrap text-xs">{JSON.stringify(JSON.parse(s.mcpDetails), null, 2)}</pre>
+        </div>
+      )}
 
       {(s.logoUrl || (s.screenshotUrls?.length ?? 0) > 0) && (
         <div className="mb-5 rounded-xl border border-border bg-surface p-4 text-sm">

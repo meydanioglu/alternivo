@@ -217,7 +217,7 @@ public sealed class AdminService(
             x.Status.ToString(), x.ModeratorNote, x.PossibleDuplicateApplicationId, x.SubmittedByUserId, x.CreatedAt,
             x.IsPriority, x.PriorityPaidAt, x.ReviewDeadline, open && x.ReviewDeadline < now, x.InternalNote, x.ReviewStartedAt,
             x.ShareProof.ToString().ToLowerInvariant(), x.ShareProofUrl, x.BadgeMissingSince, x.BadgeHiddenAt,
-            x.LogoUrl, x.ScreenshotUrls);
+            x.LogoUrl, x.ScreenshotUrls, x.McpDetails);
     }
 
     public async Task<IReadOnlyList<AuditLog>> SubmissionHistoryAsync(Guid id, CancellationToken ct) =>

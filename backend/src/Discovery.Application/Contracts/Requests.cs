@@ -42,7 +42,8 @@ public sealed record CreateSubmissionRequest(
     string[]? Tags,
     string[]? ScreenshotUrls,
     string[]? SuggestedAlternatives,
-    string? LogoUrl = null);
+    string? LogoUrl = null,
+    string? McpDetails = null);
 
 public sealed record CreateReportRequest(string TargetType, Guid TargetId, string Reason, string? Details);
 

@@ -297,6 +297,7 @@ public sealed class CommunityService(
             LogoUrl = string.IsNullOrWhiteSpace(request.LogoUrl) ? null : request.LogoUrl.Trim(),
             SuggestedAlternativeSlugs = [.. (request.SuggestedAlternatives ?? []).Distinct()],
             PossibleDuplicateApplicationId = duplicateId,
+            McpDetails = request.McpDetails,
             ReviewDeadline = DateTimeOffset.UtcNow.AddDays(Discovery.Domain.Operations.PricingCatalog.FreeReviewDays),
         };
         db.Submissions.Add(submission);
