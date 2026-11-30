@@ -123,6 +123,7 @@ const FOOTER_COLUMNS = [
       { href: "/compare", label: "Comparisons" },
       { href: "/best", label: "Best lists" },
       { href: "/guides", label: "Guides" },
+      { href: "/mcp", label: "MCP servers" },
       { href: "/help", label: "Help center" },
     ],
   },

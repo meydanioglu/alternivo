@@ -1,0 +1,4911 @@
+[
+ {
+  "slug": "github",
+  "name": "GitHub",
+  "publisher": "GitHub",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Lets an AI assistant read repositories and code, manage issues and pull requests, review changes and work with GitHub Actions through GitHub's own API.",
+  "description": [
+   "The GitHub MCP Server is GitHub's official Model Context Protocol server. It connects AI tools to the GitHub platform so an assistant can browse and search code, read files, open and update issues, create and merge pull requests, and inspect workflow runs.",
+   "GitHub hosts a remote version at https://api.githubcopilot.com/mcp/, which supports OAuth or a personal access token. The server can also run locally over stdio from the public Docker image ghcr.io/github/github-mcp-server, authenticated with a GitHub personal access token.",
+   "Tools are grouped into toolsets such as repositories, issues, pull requests and actions, and the README explains how to enable only the toolsets you need so the assistant gets fewer, more relevant tools."
+  ],
+  "repo": "https://github.com/github/github-mcp-server",
+  "docs": "https://github.com/github/github-mcp-server",
+  "remoteUrl": "https://api.githubcopilot.com/mcp/",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "OAuth or GitHub personal access token",
+  "install": {
+   "claudeCode": "claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=<your-token> -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server",
+   "json": {
+    "mcpServers": {
+     "github": {
+      "command": "docker",
+      "args": [
+       "run",
+       "-i",
+       "--rm",
+       "-e",
+       "GITHUB_PERSONAL_ACCESS_TOKEN",
+       "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+       "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-token>"
+      }
+     }
+    }
+   },
+   "remote": "https://api.githubcopilot.com/mcp/"
+  },
+  "tools": [
+   {
+    "name": "get_file_contents",
+    "description": "Get file or directory contents"
+   },
+   {
+    "name": "search_code",
+    "description": "Search code"
+   },
+   {
+    "name": "search_repositories",
+    "description": "Search repositories"
+   },
+   {
+    "name": "list_issues",
+    "description": "List issues"
+   },
+   {
+    "name": "issue_read",
+    "description": "Get issue details"
+   },
+   {
+    "name": "issue_write",
+    "description": "Create or update an issue"
+   },
+   {
+    "name": "list_pull_requests",
+    "description": "List pull requests"
+   },
+   {
+    "name": "create_pull_request",
+    "description": "Open a new pull request"
+   },
+   {
+    "name": "merge_pull_request",
+    "description": "Merge a pull request"
+   },
+   {
+    "name": "create_branch",
+    "description": "Create a branch"
+   },
+   {
+    "name": "push_files",
+    "description": "Push files to a repository"
+   },
+   {
+    "name": "list_commits",
+    "description": "List commits"
+   },
+   {
+    "name": "get_me",
+    "description": "Get the authenticated user's profile"
+   }
+  ],
+  "requirements": [
+   "Docker (for the local server)",
+   "GitHub personal access token or OAuth"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Does the GitHub MCP server support remote connections?",
+    "answer": "Yes. GitHub hosts a remote server at https://api.githubcopilot.com/mcp/ that clients can connect to with OAuth or a personal access token."
+   },
+   {
+    "question": "Can I run the GitHub MCP server locally?",
+    "answer": "Yes. Run the public Docker image ghcr.io/github/github-mcp-server over stdio and pass a personal access token in GITHUB_PERSONAL_ACCESS_TOKEN."
+   },
+   {
+    "question": "Can I limit which tools are exposed?",
+    "answer": "Yes. Tools are grouped into toolsets, and you can enable only the toolsets you need, such as repositories, issues or pull requests."
+   }
+  ]
+ },
+ {
+  "slug": "gitlab",
+  "name": "GitLab",
+  "publisher": "GitLab",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Lets an AI assistant read and manage GitLab projects, issues, work items, merge requests, pipelines and repository files through GitLab's built-in MCP server.",
+  "description": [
+   "The GitLab MCP server is built into GitLab and lets AI tools such as Claude Code, Claude Desktop and Cursor access GitLab data and act on a user's behalf. It is available on GitLab.com, GitLab Self-Managed and GitLab Dedicated, and the docs list it for the Free, Premium and Ultimate tiers.",
+   "Clients connect over HTTP to the /api/v4/mcp endpoint of their GitLab instance, or through the mcp-remote proxy over stdio. Authentication uses OAuth 2.0 with dynamic client registration, or a fine-grained personal access token with the MCP tool resource.",
+   "Tools are grouped into toolsets: core, merge_requests, work_items, repository and ci are on by default, while wikis, code_security and orbit are opt-in. A request header can limit which toolsets or tools the server returns."
+  ],
+  "repo": "https://gitlab.com/gitlab-org/gitlab",
+  "docs": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+  "remoteUrl": "https://gitlab.com/api/v4/mcp",
+  "transports": [
+   "http",
+   "stdio"
+  ],
+  "auth": "OAuth 2.0 (dynamic client registration) or fine-grained personal access token",
+  "install": {
+   "claudeCode": "claude mcp add -s user --transport http GitLab https://gitlab.com/api/v4/mcp",
+   "json": {
+    "mcpServers": {
+     "GitLab": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "mcp-remote",
+       "https://gitlab.com/api/v4/mcp"
+      ]
+     }
+    }
+   },
+   "remote": "https://gitlab.com/api/v4/mcp"
+  },
+  "tools": [
+   {
+    "name": "get_project",
+    "description": "Get project details"
+   },
+   {
+    "name": "get_issue",
+    "description": "Get an issue"
+   },
+   {
+    "name": "create_issue",
+    "description": "Create an issue"
+   },
+   {
+    "name": "get_work_item",
+    "description": "Get a work item"
+   },
+   {
+    "name": "create_work_item",
+    "description": "Create a work item"
+   },
+   {
+    "name": "get_merge_request",
+    "description": "Get a merge request"
+   },
+   {
+    "name": "create_merge_request",
+    "description": "Create a merge request"
+   },
+   {
+    "name": "get_merge_request_diffs",
+    "description": "Get the diffs of a merge request"
+   },
+   {
+    "name": "get_pipeline",
+    "description": "Get a pipeline"
+   },
+   {
+    "name": "get_job_log",
+    "description": "Get the log of a CI job"
+   },
+   {
+    "name": "get_repository_file",
+    "description": "Get a file from a repository"
+   },
+   {
+    "name": "list_commits",
+    "description": "List commits"
+   },
+   {
+    "name": "create_branch",
+    "description": "Create a branch"
+   }
+  ],
+  "requirements": [
+   "GitLab.com, GitLab Self-Managed or GitLab Dedicated account",
+   "Node.js 20+ (only for the mcp-remote stdio setup)"
+  ],
+  "license": null,
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Which GitLab tiers include the MCP server?",
+    "answer": "The docs list the GitLab MCP server for the Free, Premium and Ultimate tiers on GitLab.com, Self-Managed and Dedicated. Some tools, such as code security and Duo Agent Platform tools, need specific licensed features."
+   },
+   {
+    "question": "How do clients authenticate?",
+    "answer": "With an OAuth access token obtained through dynamic client registration, or a fine-grained personal access token. Legacy personal access tokens are not accepted."
+   },
+   {
+    "question": "Can I use it with a self-managed GitLab instance?",
+    "answer": "Yes. Point your client at https://<your-gitlab-host>/api/v4/mcp instead of the GitLab.com endpoint."
+   }
+  ]
+ },
+ {
+  "slug": "playwright",
+  "name": "Playwright",
+  "publisher": "Microsoft",
+  "official": true,
+  "category": "browser-automation",
+  "summary": "Lets an AI assistant drive a real browser with Playwright: open pages, click, type, fill forms and read pages through structured accessibility snapshots.",
+  "description": [
+   "Playwright MCP is Microsoft's official MCP server for browser automation with Playwright. It lets an assistant navigate websites, click elements, type text, fill forms, take screenshots and run checks in a real browser.",
+   "Instead of relying on screenshots and vision models, the server works from structured accessibility snapshots of the page, which makes interactions faster and more deterministic. It runs locally through npx with the @playwright/mcp package and requires Node.js 20 or newer.",
+   "Beyond the core navigation and input tools, the server offers optional capabilities such as tab management, network inspection, cookie and storage control, PDF export, tracing and video recording, enabled through configuration flags."
+  ],
+  "repo": "https://github.com/microsoft/playwright-mcp",
+  "docs": "https://github.com/microsoft/playwright-mcp",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add playwright npx @playwright/mcp@latest",
+   "json": {
+    "mcpServers": {
+     "playwright": {
+      "command": "npx",
+      "args": [
+       "@playwright/mcp@latest"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "browser_navigate",
+    "description": "Navigate to a URL"
+   },
+   {
+    "name": "browser_snapshot",
+    "description": "Capture an accessibility snapshot of the current page"
+   },
+   {
+    "name": "browser_click",
+    "description": "Click an element on the page"
+   },
+   {
+    "name": "browser_type",
+    "description": "Type text into an editable element"
+   },
+   {
+    "name": "browser_fill_form",
+    "description": "Fill multiple form fields"
+   },
+   {
+    "name": "browser_select_option",
+    "description": "Select an option in a dropdown"
+   },
+   {
+    "name": "browser_press_key",
+    "description": "Press a key on the keyboard"
+   },
+   {
+    "name": "browser_take_screenshot",
+    "description": "Take a screenshot of the page"
+   },
+   {
+    "name": "browser_evaluate",
+    "description": "Evaluate JavaScript on the page"
+   },
+   {
+    "name": "browser_wait_for",
+    "description": "Wait for text to appear or disappear or for time to pass"
+   },
+   {
+    "name": "browser_tabs",
+    "description": "List, create, close or select browser tabs"
+   },
+   {
+    "name": "browser_file_upload",
+    "description": "Upload files"
+   },
+   {
+    "name": "browser_network_requests",
+    "description": "List network requests since the page loaded"
+   }
+  ],
+  "requirements": [
+   "Node.js 20+"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is Playwright MCP free?",
+    "answer": "Yes. It is open source under the Apache-2.0 license and runs locally, so no account or API key is needed."
+   },
+   {
+    "question": "Does Playwright MCP need a vision model?",
+    "answer": "No. It works from structured accessibility snapshots of the page rather than screenshots, though a screenshot tool is also available."
+   },
+   {
+    "question": "How do I add it to Claude Code?",
+    "answer": "Run claude mcp add playwright npx @playwright/mcp@latest. Node.js 20 or newer must be installed."
+   }
+  ]
+ },
+ {
+  "slug": "figma",
+  "name": "Figma",
+  "publisher": "Figma",
+  "official": true,
+  "category": "design",
+  "summary": "Gives an AI assistant Figma design context, including code representations, variables, screenshots and metadata for selected frames, to turn designs into code.",
+  "description": [
+   "The Figma MCP server brings Figma context into AI coding tools. Given a Figma selection or link, it can return a structured React and Tailwind representation of the design, the variables and styles in use, a screenshot and node metadata, which the assistant can translate into any framework.",
+   "Figma hosts the server remotely at https://mcp.figma.com/mcp over streamable HTTP, and clients sign in with a Figma account. The official guide repository also provides skills and prompts for workflows such as implementing designs and writing to the canvas.",
+   "Usage depends on the Figma plan: users on the Starter plan or with View or Collab seats are limited to 6 tool calls per month, while Dev or Full seats on paid plans get per-minute rate limits matching the Figma REST API."
+  ],
+  "repo": "https://github.com/figma/mcp-server-guide",
+  "docs": "https://github.com/figma/mcp-server-guide",
+  "remoteUrl": "https://mcp.figma.com/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth (Figma account sign-in)",
+  "install": {
+   "claudeCode": "claude mcp add --transport http figma https://mcp.figma.com/mcp",
+   "json": {
+    "mcpServers": {
+     "figma": {
+      "url": "https://mcp.figma.com/mcp"
+     }
+    }
+   },
+   "remote": "https://mcp.figma.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "get_design_context",
+    "description": "Return a structured React and Tailwind representation of the Figma selection"
+   },
+   {
+    "name": "get_variable_defs",
+    "description": "Extract variables and styles used in the selection"
+   },
+   {
+    "name": "get_screenshot",
+    "description": "Take a screenshot of the selected node"
+   },
+   {
+    "name": "get_metadata",
+    "description": "Return a high-level node map of the selection"
+   },
+   {
+    "name": "generate_image",
+    "description": "Generate a placeholder image with Figma AI"
+   },
+   {
+    "name": "upload_assets",
+    "description": "Upload image assets to Figma"
+   }
+  ],
+  "requirements": [
+   "Figma account"
+  ],
+  "license": null,
+  "appSlug": "figma",
+  "faq": [
+   {
+    "question": "Is the Figma MCP server free?",
+    "answer": "Starter plan users and View or Collab seats are limited to 6 tool calls per month. Dev or Full seats on Professional, Organization or Enterprise plans get per-minute rate limits."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. Figma hosts the server at https://mcp.figma.com/mcp and clients connect over streamable HTTP."
+   },
+   {
+    "question": "What code does get_design_context return?",
+    "answer": "A structured React and Tailwind representation of the selection, which the assistant can adapt to any framework or code style."
+   }
+  ]
+ },
+ {
+  "slug": "notion",
+  "name": "Notion",
+  "publisher": "Notion",
+  "official": true,
+  "category": "productivity",
+  "summary": "Lets an AI assistant search a Notion workspace, read and edit pages in Markdown, create pages, query databases and add comments through Notion's hosted MCP server.",
+  "description": [
+   "Notion MCP is Notion's official hosted MCP server. It lets AI assistants search a workspace and connected apps, read and edit pages in Markdown, create pages, query data sources and add comments, while respecting each user's existing Notion permissions.",
+   "The server is reached at https://mcp.notion.com/mcp and uses OAuth, so no API token or local process is required. Notion recommends it over its older open source server, @notionhq/notion-mcp-server, which still runs locally with an integration token but is no longer actively maintained.",
+   "Notion's docs cover setup for Claude Code, Claude Desktop, Cursor, Codex and other clients, plus a guide for building custom MCP clients with OAuth 2.0 and PKCE."
+  ],
+  "repo": "https://github.com/makenotion/notion-mcp-server",
+  "docs": "https://developers.notion.com/docs/mcp",
+  "remoteUrl": "https://mcp.notion.com/mcp",
+  "transports": [
+   "http",
+   "stdio"
+  ],
+  "auth": "OAuth (remote) or Notion integration token (legacy local server)",
+  "install": {
+   "claudeCode": "claude mcp add --transport http notion https://mcp.notion.com/mcp",
+   "json": {
+    "mcpServers": {
+     "notion": {
+      "url": "https://mcp.notion.com/mcp"
+     }
+    }
+   },
+   "remote": "https://mcp.notion.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "notion-search",
+    "description": "Search the Notion workspace"
+   },
+   {
+    "name": "notion-connector-search",
+    "description": "Search apps connected to Notion"
+   },
+   {
+    "name": "notion-create-pages",
+    "description": "Create one or more pages"
+   },
+   {
+    "name": "notion-update-page",
+    "description": "Update a page's properties or content"
+   },
+   {
+    "name": "notion-query-data-sources",
+    "description": "Query Notion data sources (databases)"
+   },
+   {
+    "name": "notion-create-comment",
+    "description": "Add a comment to a page"
+   },
+   {
+    "name": "notion-create-file-upload",
+    "description": "Upload a file to Notion"
+   }
+  ],
+  "requirements": [
+   "Notion account"
+  ],
+  "license": "MIT",
+  "appSlug": "notion",
+  "faq": [
+   {
+    "question": "Should I use the remote server or the open source package?",
+    "answer": "Notion recommends the hosted server at https://mcp.notion.com/mcp. The local @notionhq/notion-mcp-server repository is no longer actively maintained and may be sunset."
+   },
+   {
+    "question": "Do I need an API token?",
+    "answer": "Not for the hosted server, which uses OAuth. The legacy local server needs a Notion integration token in NOTION_TOKEN."
+   },
+   {
+    "question": "Does it respect workspace permissions?",
+    "answer": "Yes. The hosted server acts with the signed-in user's existing Notion permissions."
+   }
+  ]
+ },
+ {
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "publisher": "Atlassian",
+  "official": true,
+  "category": "productivity",
+  "summary": "Lets an AI assistant search, create and update Jira issues and Confluence pages, plus Bitbucket, Compass and Jira Service Management data, via the Rovo MCP Server.",
+  "description": [
+   "The Atlassian Rovo MCP Server is Atlassian's official, cloud-hosted MCP server. It connects AI tools to an Atlassian Cloud site so they can work with Jira, Confluence, Jira Service Management, Bitbucket, Compass, Loom and platform data such as Goals, Projects and the Teamwork Graph in real time.",
+   "Atlassian recommends the v2 endpoint at https://mcp.atlassian.com/v2/mcp. Authentication uses OAuth 2.1 or API tokens, and every action respects the user's existing access controls. Some products are limited to one method: Jira Service Management tools need an API token, and Compass supports OAuth only.",
+   "Clients without native remote support can connect through the mcp-remote proxy. Tools are organised into permission groups such as read, write and search for each product, with delete and manage groups for Jira enabled by admins."
+  ],
+  "repo": "https://github.com/atlassian/atlassian-mcp-server",
+  "docs": "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+  "remoteUrl": "https://mcp.atlassian.com/v2/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth 2.1 or Atlassian API token",
+  "install": {
+   "claudeCode": "claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp",
+   "json": {
+    "mcpServers": {
+     "atlassian": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "mcp-remote",
+       "https://mcp.atlassian.com/v2/mcp"
+      ]
+     }
+    }
+   },
+   "remote": "https://mcp.atlassian.com/v2/mcp"
+  },
+  "tools": [
+   {
+    "name": "getAccessibleAtlassianResources",
+    "description": "List the Atlassian sites the user can access"
+   },
+   {
+    "name": "search",
+    "description": "Search across Atlassian products"
+   },
+   {
+    "name": "searchJiraIssuesUsingJql",
+    "description": "Search Jira issues with JQL"
+   },
+   {
+    "name": "getJiraIssue",
+    "description": "Get a Jira issue"
+   },
+   {
+    "name": "createJiraIssue",
+    "description": "Create a Jira issue"
+   },
+   {
+    "name": "editJiraIssue",
+    "description": "Edit a Jira issue"
+   },
+   {
+    "name": "transitionJiraIssue",
+    "description": "Move a Jira issue to another status"
+   },
+   {
+    "name": "addOrEditJiraIssueComment",
+    "description": "Add or edit a comment on a Jira issue"
+   },
+   {
+    "name": "searchConfluence",
+    "description": "Search Confluence content"
+   },
+   {
+    "name": "getConfluenceContent",
+    "description": "Get a Confluence page or other content"
+   },
+   {
+    "name": "createConfluenceContent",
+    "description": "Create Confluence content"
+   },
+   {
+    "name": "updateConfluenceContent",
+    "description": "Update Confluence content"
+   },
+   {
+    "name": "createBitbucketRepoPullRequest",
+    "description": "Create a Bitbucket pull request"
+   }
+  ],
+  "requirements": [
+   "Atlassian Cloud site",
+   "Node.js (only when connecting through mcp-remote)"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": "jira",
+  "faq": [
+   {
+    "question": "Which endpoint should I use?",
+    "answer": "Atlassian recommends https://mcp.atlassian.com/v2/mcp for new setups. Existing v1 connections automatically start using v2 tools."
+   },
+   {
+    "question": "How does authentication work?",
+    "answer": "Through OAuth 2.1 or Atlassian API tokens. Jira Service Management tools need API token authentication enabled by an admin, while Compass supports OAuth only."
+   },
+   {
+    "question": "Which products does it cover?",
+    "answer": "Jira, Confluence, Jira Service Management, Bitbucket, Compass, Loom and Atlassian platform data such as Projects, Goals, Teams and the Teamwork Graph."
+   }
+  ]
+ },
+ {
+  "slug": "linear",
+  "name": "Linear",
+  "publisher": "Linear",
+  "official": true,
+  "category": "productivity",
+  "summary": "Lets an AI assistant find, create and update Linear issues, projects, documents and comments through Linear's centrally hosted, authenticated MCP server.",
+  "description": [
+   "Linear's MCP server is an official, centrally hosted server that follows the authenticated remote MCP specification. It gives AI assistants tools for finding, creating and updating objects in Linear such as issues, projects, documents and comments.",
+   "The server uses streamable HTTP at https://mcp.linear.app/mcp, with a deprecated SSE endpoint kept as a fallback. Interactive setup uses OAuth 2.1 with dynamic client registration, and you can also pass a Linear API key or OAuth access token as a bearer token. A read-only endpoint at /mcp/readonly exposes only read tools.",
+   "Linear documents setup for Claude, Codex, Cursor, VS Code, Windsurf and other clients, using the mcp-remote proxy for clients that cannot connect to remote servers directly."
+  ],
+  "repo": null,
+  "docs": "https://linear.app/docs/mcp",
+  "remoteUrl": "https://mcp.linear.app/mcp",
+  "transports": [
+   "http",
+   "sse"
+  ],
+  "auth": "OAuth 2.1, or Linear API key / OAuth token as bearer",
+  "install": {
+   "claudeCode": "claude mcp add --transport http linear-server https://mcp.linear.app/mcp",
+   "json": {
+    "mcpServers": {
+     "linear": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "mcp-remote",
+       "https://mcp.linear.app/mcp"
+      ]
+     }
+    }
+   },
+   "remote": "https://mcp.linear.app/mcp"
+  },
+  "tools": [],
+  "requirements": [
+   "Linear account"
+  ],
+  "license": null,
+  "appSlug": "linear",
+  "faq": [
+   {
+    "question": "Can I give the assistant read-only access?",
+    "answer": "Yes. Connect to https://mcp.linear.app/mcp/readonly, request only the read OAuth scope, or use a Linear API key with only the Read permission."
+   },
+   {
+    "question": "Can I authenticate with an API key instead of OAuth?",
+    "answer": "Yes. The server accepts a Linear API key or OAuth access token in an Authorization: Bearer header."
+   },
+   {
+    "question": "Is SSE still supported?",
+    "answer": "The SSE endpoint at https://mcp.linear.app/sse is a deprecated fallback for clients that do not support streamable HTTP."
+   }
+  ]
+ },
+ {
+  "slug": "sentry",
+  "name": "Sentry",
+  "publisher": "Sentry",
+  "official": true,
+  "category": "observability",
+  "summary": "Lets an AI assistant search Sentry errors, issues, traces and logs, inspect projects, update issues and ask Seer for root-cause analysis from inside the editor.",
+  "description": [
+   "The Sentry MCP server is Sentry's official server, built as middleware to the Sentry API and tuned for coding assistants such as Cursor and Claude Code. It lets an assistant look up organizations and projects, search errors, issues, traces and logs, update issues and request Seer analysis.",
+   "Sentry runs a hosted remote server at https://mcp.sentry.dev with OAuth sign-in. A stdio transport is also supported, mainly for self-hosted Sentry, through the Sentry CLI's sentry mcp command or the older @sentry/mcp-server npm package.",
+   "The natural-language search tools, such as search_errors and search_issues, need an LLM provider (OpenAI, Azure OpenAI, Anthropic or OpenRouter) to translate queries into Sentry syntax. Without one, the other tools still work."
+  ],
+  "repo": "https://github.com/getsentry/sentry-mcp",
+  "docs": "https://mcp.sentry.dev",
+  "remoteUrl": "https://mcp.sentry.dev/mcp",
+  "transports": [
+   "http",
+   "stdio"
+  ],
+  "auth": "OAuth or Sentry user auth token",
+  "install": {
+   "claudeCode": "claude mcp add sentry -- sentry mcp",
+   "remote": "https://mcp.sentry.dev/mcp"
+  },
+  "tools": [
+   {
+    "name": "find_organizations",
+    "description": "Find Sentry organizations the user can access"
+   },
+   {
+    "name": "find_projects",
+    "description": "Find projects in an organization"
+   },
+   {
+    "name": "search_issues",
+    "description": "Search issues using natural language"
+   },
+   {
+    "name": "search_errors",
+    "description": "Search error events using natural language"
+   },
+   {
+    "name": "search_traces",
+    "description": "Search traces using natural language"
+   },
+   {
+    "name": "search_logs",
+    "description": "Search logs using natural language"
+   },
+   {
+    "name": "get_sentry_resource",
+    "description": "Fetch a Sentry resource such as an issue or event"
+   },
+   {
+    "name": "update_issue",
+    "description": "Update an issue's status or assignment"
+   },
+   {
+    "name": "analyze_issue_with_seer",
+    "description": "Run Seer root-cause analysis on an issue"
+   }
+  ],
+  "requirements": [
+   "Sentry account",
+   "Sentry CLI (for the local stdio setup)",
+   "LLM provider API key (for AI-powered search tools)"
+  ],
+  "license": "FSL-1.1-Apache-2.0",
+  "appSlug": "sentry",
+  "faq": [
+   {
+    "question": "Is there a hosted Sentry MCP server?",
+    "answer": "Yes. Sentry runs a remote server at https://mcp.sentry.dev that clients connect to with OAuth."
+   },
+   {
+    "question": "Does it work with self-hosted Sentry?",
+    "answer": "Yes, through the stdio transport using the Sentry CLI's sentry mcp command. Seer tools are left out by default because Seer is not part of self-hosted Sentry."
+   },
+   {
+    "question": "Why are some search tools missing?",
+    "answer": "Natural-language search tools need an LLM provider such as OpenAI, Azure OpenAI, Anthropic or OpenRouter. Without one they are unavailable, but other tools still work."
+   }
+  ]
+ },
+ {
+  "slug": "stripe",
+  "name": "Stripe",
+  "publisher": "Stripe",
+  "official": true,
+  "category": "payments-commerce",
+  "summary": "Lets an AI assistant call the Stripe API to read and write payments, customers and other objects, and search Stripe documentation through Stripe's hosted MCP server.",
+  "description": [
+   "The Stripe MCP server is Stripe's official hosted server. It gives AI agents tools to interact with the Stripe API and to search the Stripe knowledge base, including documentation and support articles.",
+   "The server is at https://mcp.stripe.com. Interactive clients authenticate with OAuth, which can grant access to live mode accounts or sandboxes with separate permissions. Autonomous clients can use an agent API key as a bearer token. Stripe says that from January 11, 2027 the server will stop accepting full-access secret keys and non-agent restricted keys.",
+   "Generic tools such as stripe_api_search, stripe_api_read and stripe_api_write expose much of the API without filling the context window. Some sensitive actions require human confirmation in the Stripe Dashboard. The older @stripe/mcp npm package is deprecated in favour of the hosted server."
+  ],
+  "repo": "https://github.com/stripe/ai",
+  "docs": "https://docs.stripe.com/mcp",
+  "remoteUrl": "https://mcp.stripe.com",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth or Stripe agent API key",
+  "install": {
+   "claudeCode": "claude mcp add --transport http stripe https://mcp.stripe.com/",
+   "json": {
+    "mcpServers": {
+     "stripe": {
+      "url": "https://mcp.stripe.com"
+     }
+    }
+   },
+   "remote": "https://mcp.stripe.com"
+  },
+  "tools": [
+   {
+    "name": "stripe_api_search",
+    "description": "Search for Stripe API methods by keyword"
+   },
+   {
+    "name": "stripe_api_details",
+    "description": "Get parameter details for a Stripe API method"
+   },
+   {
+    "name": "stripe_api_read",
+    "description": "Read data with any Stripe API GET method"
+   },
+   {
+    "name": "stripe_api_write",
+    "description": "Write data with Stripe API POST, PATCH, PUT and DELETE methods"
+   },
+   {
+    "name": "get_stripe_account_info",
+    "description": "Retrieve account information"
+   },
+   {
+    "name": "search_stripe_documentation",
+    "description": "Search the Stripe documentation"
+   },
+   {
+    "name": "stripe_implementation_planner",
+    "description": "Guide the user through Stripe products for an integration"
+   },
+   {
+    "name": "stripe_analytics",
+    "description": "Query metrics, subscriptions, billing and financial reports (preview)"
+   },
+   {
+    "name": "get_balance_summary",
+    "description": "Show a balance summary across Stripe and Treasury accounts"
+   }
+  ],
+  "requirements": [
+   "Stripe account"
+  ],
+  "license": null,
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "How do I authenticate with the Stripe MCP server?",
+    "answer": "Use OAuth when your client supports it. Otherwise pass a Stripe agent API key as a bearer token in the Authorization header."
+   },
+   {
+    "question": "Is the @stripe/mcp npm package still supported?",
+    "answer": "No. Stripe has deprecated it and recommends connecting directly to the hosted server at https://mcp.stripe.com."
+   },
+   {
+    "question": "How long do OAuth sessions last?",
+    "answer": "OAuth refresh tokens expire after 14 days from the initial authorization, after which you reconnect and authorize again."
+   }
+  ]
+ },
+ {
+  "slug": "supabase",
+  "name": "Supabase",
+  "publisher": "Supabase",
+  "official": true,
+  "category": "databases",
+  "summary": "Lets an AI assistant manage Supabase projects: list tables, run SQL, apply migrations, deploy Edge Functions, read logs and search the Supabase docs.",
+  "description": [
+   "The Supabase MCP server connects AI assistants to Supabase projects so they can manage tables, fetch configuration and query data. It is maintained by Supabase and published in the official MCP registry as com.supabase/mcp.",
+   "The hosted server is at https://mcp.supabase.com/mcp, and clients sign in to Supabase through OAuth during setup. URL parameters can scope it to one project with project_ref, make it read-only with read_only=true, or limit it to feature groups such as database and docs. Local Supabase CLI and self-hosted setups expose a smaller set of tools without OAuth.",
+   "Supabase asks users to read its security best practices before connecting an LLM to a project, and some database tools ask for confirmation when they detect destructive SQL."
+  ],
+  "repo": "https://github.com/supabase-community/supabase-mcp",
+  "docs": "https://supabase.com/docs/guides/getting-started/mcp",
+  "remoteUrl": "https://mcp.supabase.com/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth (Supabase account)",
+  "install": {
+   "claudeCode": "claude mcp add --scope project --transport http supabase https://mcp.supabase.com/mcp",
+   "json": {
+    "mcpServers": {
+     "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+     }
+    }
+   },
+   "remote": "https://mcp.supabase.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "list_tables",
+    "description": "List all tables in the database"
+   },
+   {
+    "name": "execute_sql",
+    "description": "Execute SQL queries"
+   },
+   {
+    "name": "apply_migration",
+    "description": "Apply a database migration"
+   },
+   {
+    "name": "list_migrations",
+    "description": "List database migrations"
+   },
+   {
+    "name": "list_extensions",
+    "description": "List available extensions"
+   },
+   {
+    "name": "get_advisors",
+    "description": "Get security and performance advisors"
+   },
+   {
+    "name": "query_logs",
+    "description": "Run a read-only query over project logs"
+   },
+   {
+    "name": "generate_typescript_types",
+    "description": "Generate TypeScript types from the schema"
+   },
+   {
+    "name": "list_edge_functions",
+    "description": "List all Edge Functions"
+   },
+   {
+    "name": "deploy_edge_function",
+    "description": "Deploy an Edge Function"
+   },
+   {
+    "name": "get_project",
+    "description": "List or get project details"
+   },
+   {
+    "name": "get_project_url",
+    "description": "Get the project's API URL"
+   },
+   {
+    "name": "search_docs",
+    "description": "Search the Supabase documentation"
+   }
+  ],
+  "requirements": [
+   "Supabase account"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": "supabase",
+  "faq": [
+   {
+    "question": "Can I restrict the Supabase MCP server to one project?",
+    "answer": "Yes. Add project_ref=<project-ref> to the server URL to scope it to a single project and drop account-level tools."
+   },
+   {
+    "question": "Is there a read-only mode?",
+    "answer": "Yes. Add read_only=true to the URL to exclude tools that change data."
+   },
+   {
+    "question": "Does it work with local or self-hosted Supabase?",
+    "answer": "Yes, but those environments offer a limited subset of tools and no OAuth 2.1. The Supabase CLI serves it at http://localhost:54321/mcp."
+   }
+  ]
+ },
+ {
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "publisher": "Cloudflare",
+  "official": true,
+  "category": "cloud-devops",
+  "summary": "Lets an AI assistant search and call the whole Cloudflare API with a few code-mode tools, and search Cloudflare's developer documentation from one hosted server.",
+  "description": [
+   "The Cloudflare API MCP Server is Cloudflare's recommended MCP server. It covers the whole Cloudflare API, about 2,500 endpoints, using a Code Mode design: instead of one tool per endpoint, the assistant writes JavaScript to search the OpenAPI spec and run API calls, which keeps the tool definitions to roughly 1,000 tokens.",
+   "The server is hosted at https://mcp.cloudflare.com/mcp. OAuth is recommended and lets you pick permissions during sign-in. A Cloudflare API token, user or account, can be used as a bearer token for CI and automation. Adding ?codemode=false registers a separate tool for each API method.",
+   "Cloudflare also runs domain-specific servers, for example for documentation, Workers bindings, observability, Radar and Browser Run, from the cloudflare/mcp-server-cloudflare repository."
+  ],
+  "repo": "https://github.com/cloudflare/mcp",
+  "docs": "https://github.com/cloudflare/mcp",
+  "remoteUrl": "https://mcp.cloudflare.com/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth or Cloudflare API token",
+  "install": {
+   "json": {
+    "mcpServers": {
+     "cloudflare-api": {
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp"
+     }
+    }
+   },
+   "remote": "https://mcp.cloudflare.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "search",
+    "description": "Write JavaScript to query the API spec and find endpoints"
+   },
+   {
+    "name": "execute",
+    "description": "Write JavaScript to call the discovered Cloudflare API endpoints"
+   },
+   {
+    "name": "docs",
+    "description": "Search Cloudflare developer documentation"
+   },
+   {
+    "name": "whoami",
+    "description": "Return the user or account the connection is authenticated as"
+   }
+  ],
+  "requirements": [
+   "Cloudflare account"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "What is Code Mode?",
+    "answer": "Instead of exposing thousands of tools, the server provides search and execute tools. The assistant writes JavaScript that queries the API spec and calls endpoints, and only the result comes back."
+   },
+   {
+    "question": "Can I use an API token instead of OAuth?",
+    "answer": "Yes. Both user and account API tokens work as a bearer token. Account tokens need the Account Resources: Read permission, and tokens with client IP filtering are not supported."
+   },
+   {
+    "question": "Can I get one tool per API endpoint?",
+    "answer": "Yes. Add ?codemode=false to the server URL. This uses far more tokens, about 244k instead of about 1k."
+   }
+  ]
+ },
+ {
+  "slug": "context7",
+  "name": "Context7",
+  "publisher": "Upstash",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Gives an AI assistant current, version-specific documentation and code examples for programming libraries, pulled into the prompt so answers match the real API.",
+  "description": [
+   "Context7, built by Upstash, is an MCP server that gives AI coding assistants current documentation and code examples for libraries and frameworks. It helps avoid answers based on outdated training data or APIs that do not exist.",
+   "It has two tools: resolve-library-id turns a library name into a Context7 library ID, and query-docs fetches documentation for that ID based on the user's question. Prompts can name a library ID such as /vercel/next.js or a version to skip the matching step.",
+   "Context7 is available as a hosted server at https://mcp.context7.com/mcp, with an API key passed as a bearer token, or locally through the @upstash/context7-mcp npm package. A free API key gives higher rate limits, and npx ctx7 setup can configure supported agents automatically."
+  ],
+  "repo": "https://github.com/upstash/context7",
+  "docs": "https://context7.com/docs/resources/all-clients",
+  "remoteUrl": "https://mcp.context7.com/mcp",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Optional API key (recommended for higher rate limits)",
+  "install": {
+   "claudeCode": "claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp --api-key <your-api-key>",
+   "json": {
+    "mcpServers": {
+     "context7": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@upstash/context7-mcp",
+       "--api-key",
+       "<your-api-key>"
+      ]
+     }
+    }
+   },
+   "remote": "https://mcp.context7.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "resolve-library-id",
+    "description": "Resolve a library name into a Context7-compatible library ID"
+   },
+   {
+    "name": "query-docs",
+    "description": "Retrieve documentation for a library using its Context7 library ID"
+   }
+  ],
+  "requirements": [
+   "Node.js (for the local npx server)"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is Context7 free?",
+    "answer": "A free API key is available from the Context7 dashboard and is recommended for higher rate limits."
+   },
+   {
+    "question": "Does Context7 support remote connections?",
+    "answer": "Yes. Use https://mcp.context7.com/mcp and pass your API key in an Authorization: Bearer header."
+   },
+   {
+    "question": "Which tools does Context7 expose?",
+    "answer": "resolve-library-id, which finds a library's Context7 ID, and query-docs, which returns documentation for that ID."
+   }
+  ]
+ },
+ {
+  "slug": "slack",
+  "name": "Slack",
+  "publisher": "Slack",
+  "official": true,
+  "category": "communication",
+  "summary": "Lets an AI assistant search Slack messages, files, users and channels, read and send messages, manage canvases and lists, and upload files via Slack's own MCP server.",
+  "description": [
+   "The Slack MCP server is Slack's official hosted server. It provides tools for searching across a workspace, retrieving and sending messages, creating, updating and reading canvases, managing users, uploading files and working with lists.",
+   "The server uses JSON-RPC 2.0 over streamable HTTP at https://mcp.slack.com/mcp. SSE and dynamic client registration are not supported. Clients use confidential OAuth backed by a registered Slack app with a fixed app ID, and only apps published in the Slack Marketplace or internal apps may use MCP. Workspace admins approve and manage MCP client integrations.",
+   "Tool calls follow the same rate limits as the matching Slack Web API methods, and the user token needs scopes for each tool, such as search:read.public for message search or canvases:write for canvases."
+  ],
+  "repo": null,
+  "docs": "https://docs.slack.dev/ai/slack-mcp-server/",
+  "remoteUrl": "https://mcp.slack.com/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth via a registered Slack app (admin approval required)",
+  "install": {
+   "remote": "https://mcp.slack.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "slack_get_file_upload_url",
+    "description": "Get a signed upload URL and file ID for a file upload"
+   },
+   {
+    "name": "slack_complete_file_upload",
+    "description": "Finalize an upload and optionally share the file to a channel"
+   }
+  ],
+  "requirements": [
+   "Slack workspace with MCP integration approved by an admin",
+   "Slack Marketplace or internal Slack app"
+  ],
+  "license": null,
+  "appSlug": "slack",
+  "faq": [
+   {
+    "question": "Which apps can use the Slack MCP server?",
+    "answer": "Only apps published in the Slack Marketplace and internal apps. Unlisted apps are not allowed to use MCP."
+   },
+   {
+    "question": "Does Slack support SSE or dynamic client registration?",
+    "answer": "No. Slack supports streamable HTTP only and does not support SSE connections or dynamic client registration."
+   },
+   {
+    "question": "Are there rate limits?",
+    "answer": "Yes. Each tool follows the rate limit of the matching Slack Web API method, such as Tier 2 or Tier 4."
+   }
+  ]
+ },
+ {
+  "slug": "aws",
+  "name": "AWS",
+  "publisher": "AWS Labs (Amazon Web Services)",
+  "official": true,
+  "category": "cloud-devops",
+  "summary": "A collection of open source MCP servers from AWS Labs that let AI assistants read AWS documentation and work with AWS services, databases and infrastructure.",
+  "description": [
+   "awslabs/mcp is a suite of specialized open source MCP servers for AWS, maintained by AWS Labs. Instead of one server, it groups many purpose-built servers by use case: documentation and knowledge, infrastructure and deployment, containers and serverless, AI and machine learning, SQL and NoSQL databases, caching, messaging, cost and operations, and healthcare and life sciences.",
+   "Most servers are Python packages run locally with uvx (for example awslabs.valkey-mcp-server or awslabs.bedrock-kb-retrieval-mcp-server) and use stdio transport; SSE support was removed in May 2025. AWS also offers fully managed remote servers, including the AWS Knowledge MCP Server at knowledge-mcp.global.api.aws, which needs no authentication but is rate limited, and the AWS MCP Server (in preview).",
+   "The repository notes that the Agent Toolkit for AWS is now the recommended successor for production use, while this repository continues to work and accept contributions. Several individual servers are marked deprecated in favor of the AWS MCP Server."
+  ],
+  "repo": "https://github.com/awslabs/mcp",
+  "docs": "https://awslabs.github.io/mcp/",
+  "remoteUrl": "https://knowledge-mcp.global.api.aws",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "AWS credentials for local servers; none for the Knowledge server",
+  "install": {
+   "claudeCode": "claude mcp add bedrock-kb uvx awslabs.bedrock-kb-retrieval-mcp-server@latest",
+   "json": {
+    "mcpServers": {
+     "aws-knowledge-mcp-server": {
+      "url": "https://knowledge-mcp.global.api.aws"
+     }
+    }
+   },
+   "remote": "https://knowledge-mcp.global.api.aws"
+  },
+  "tools": [
+   {
+    "name": "search_documentation",
+    "description": "Search AWS documentation, agent skills and Strands Agents SDK docs (Knowledge server)"
+   },
+   {
+    "name": "read_documentation",
+    "description": "Retrieve an AWS documentation page as markdown (Knowledge server)"
+   },
+   {
+    "name": "list_regions",
+    "description": "List all AWS regions with identifiers and names (Knowledge server)"
+   },
+   {
+    "name": "get_regional_availability",
+    "description": "Check regional availability of AWS services and features (Knowledge server)"
+   },
+   {
+    "name": "retrieve_skill",
+    "description": "Load an AWS agent skill with domain-specific workflows (Knowledge server)"
+   }
+  ],
+  "requirements": [
+   "uv / uvx (Python) for local servers",
+   "AWS account and credentials for service servers"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is there a single AWS MCP server?",
+    "answer": "awslabs/mcp is a collection of many specialized servers, each installed separately. AWS also runs a managed AWS MCP Server (preview) and the remote AWS Knowledge MCP Server."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "The open source servers in the repository support stdio only. The AWS Knowledge MCP Server is a remote, fully managed endpoint at https://knowledge-mcp.global.api.aws."
+   },
+   {
+    "question": "Is the AWS Knowledge MCP server free?",
+    "answer": "Its README states it does not require authentication but is subject to rate limits."
+   }
+  ]
+ },
+ {
+  "slug": "azure",
+  "name": "Azure",
+  "publisher": "Microsoft",
+  "official": true,
+  "category": "cloud-devops",
+  "summary": "Microsoft's Azure MCP Server lets AI assistants query and manage Azure resources such as Storage, Key Vault, Cosmos DB, AKS and SQL through one server.",
+  "description": [
+   "The Azure MCP Server implements the MCP specification to connect AI agents with Azure services, exposing all Azure MCP tools in a single server. It lives in the microsoft/mcp repository and can be used alone or with the GitHub Copilot for Azure extension in VS Code.",
+   "Its tools cover a long list of services, including Azure Storage, Key Vault, Cosmos DB, AKS, App Service, Functions, Monitor, Event Hubs, Service Bus, SQL Database, PostgreSQL, Redis, RBAC, Policy and Retail Pricing. A server mode setting controls whether tools are grouped per service namespace (the default), collapsed into a single tool, or all exposed individually.",
+   "The server is distributed on npm as @azure/mcp and is started with npx -y @azure/mcp@latest server start. It authenticates with your Azure identity, for example after signing in with az login. It can also be self-hosted as a remote HTTP endpoint using the provided azd templates."
+  ],
+  "repo": "https://github.com/microsoft/mcp",
+  "docs": "https://learn.microsoft.com/azure/developer/azure-mcp-server/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Azure credentials (for example Azure CLI az login)",
+  "install": {
+   "claudeCode": "claude mcp add azure-mcp -- npx -y @azure/mcp@latest server start",
+   "json": {
+    "mcpServers": {
+     "azure-mcp": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@azure/mcp@latest",
+       "server",
+       "start"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [],
+  "requirements": [
+   "Node.js LTS (npx)",
+   "Azure CLI signed in with az login",
+   "Azure subscription"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "How do I install the Azure MCP Server?",
+    "answer": "Run it with npx -y @azure/mcp@latest server start, or install the Azure MCP Server extension in VS Code."
+   },
+   {
+    "question": "How does it authenticate?",
+    "answer": "The README lists the Azure CLI, authenticated via az login, as a prerequisite; the server uses your Azure credentials."
+   },
+   {
+    "question": "Can it run remotely?",
+    "answer": "Yes. Microsoft documents self-hosting it as a remote HTTP endpoint with azd templates for clients such as Microsoft Foundry and Copilot Studio."
+   }
+  ]
+ },
+ {
+  "slug": "microsoft-learn",
+  "name": "Microsoft Learn",
+  "publisher": "Microsoft",
+  "official": true,
+  "category": "search-web",
+  "summary": "Microsoft's remote Learn MCP server lets AI assistants search and fetch official Microsoft and Azure documentation and code samples, with no sign-in required.",
+  "description": [
+   "The Microsoft Learn MCP Server gives AI assistants access to up-to-date official Microsoft technical documentation. It is a remote server hosted by Microsoft at https://learn.microsoft.com/api/mcp, so nothing needs to be installed locally.",
+   "It exposes three tools: semantic search over Microsoft documentation, fetching a documentation page converted to markdown, and searching official Microsoft and Azure code samples with an optional language filter. An OpenAI-compatible endpoint and a maxTokenBudget query parameter are also documented.",
+   "The repository provides setup instructions for many clients, including VS Code, Claude, Codex, Gemini CLI, ChatGPT, Windsurf and Kiro. ChatGPT setup uses No authentication, reflecting that the server is public."
+  ],
+  "repo": "https://github.com/MicrosoftDocs/mcp",
+  "docs": "https://learn.microsoft.com/training/support/mcp",
+  "remoteUrl": "https://learn.microsoft.com/api/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add --transport http microsoft-learn https://learn.microsoft.com/api/mcp",
+   "json": {
+    "mcpServers": {
+     "microsoft-learn": {
+      "url": "https://learn.microsoft.com/api/mcp"
+     }
+    }
+   },
+   "remote": "https://learn.microsoft.com/api/mcp"
+  },
+  "tools": [
+   {
+    "name": "microsoft_docs_search",
+    "description": "Semantic search against Microsoft official technical documentation"
+   },
+   {
+    "name": "microsoft_docs_fetch",
+    "description": "Fetch a Microsoft documentation page and convert it to markdown"
+   },
+   {
+    "name": "microsoft_code_sample_search",
+    "description": "Search official Microsoft and Azure code snippets and examples"
+   }
+  ],
+  "requirements": [],
+  "license": "CC-BY-4.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Do I need an account to use the Microsoft Learn MCP server?",
+    "answer": "No. The documented client setups use no authentication."
+   },
+   {
+    "question": "Is it a local or remote server?",
+    "answer": "It is a remote server hosted at https://learn.microsoft.com/api/mcp."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "microsoft_docs_search, microsoft_docs_fetch and microsoft_code_sample_search."
+   }
+  ]
+ },
+ {
+  "slug": "terraform",
+  "name": "Terraform",
+  "publisher": "HashiCorp",
+  "official": true,
+  "category": "cloud-devops",
+  "summary": "HashiCorp's Terraform MCP server lets AI assistants search the Terraform Registry for providers, modules and policies and manage HCP Terraform workspaces.",
+  "description": [
+   "The Terraform MCP Server is HashiCorp's MCP server for infrastructure as code workflows. It integrates directly with the public Terraform Registry APIs for providers, modules and policies, so an assistant can look up current provider documentation and module details instead of relying on training data.",
+   "With a TFE_TOKEN it also works with HCP Terraform and Terraform Enterprise: listing organizations and projects, searching private registries, and creating, updating and deleting workspaces along with variables, tags and runs.",
+   "It supports stdio and Streamable HTTP transports. It is usually run from the hashicorp/terraform-mcp-server Docker image, and HashiCorp also documents a hosted endpoint at https://mcp.terraform.io/mcp that takes a bearer token. HashiCorp warns not to use it with untrusted MCP clients or LLMs, since queries can expose Terraform data."
+  ],
+  "repo": "https://github.com/hashicorp/terraform-mcp-server",
+  "docs": "https://developer.hashicorp.com/terraform/mcp-server",
+  "remoteUrl": "https://mcp.terraform.io/mcp",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None for public registry; HCP Terraform / Terraform Enterprise token (TFE_TOKEN) for workspaces",
+  "install": {
+   "claudeCode": "claude mcp add terraform -s user -t stdio -- docker run -i --rm hashicorp/terraform-mcp-server",
+   "json": {
+    "mcpServers": {
+     "terraform": {
+      "command": "docker",
+      "args": [
+       "run",
+       "-i",
+       "--rm",
+       "-e",
+       "TFE_TOKEN=<your-tfe-token>",
+       "hashicorp/terraform-mcp-server"
+      ]
+     }
+    }
+   },
+   "remote": "https://mcp.terraform.io/mcp"
+  },
+  "tools": [
+   {
+    "name": "search_providers",
+    "description": "Search Terraform Registry providers and documentation"
+   },
+   {
+    "name": "get_provider_details",
+    "description": "Get detailed provider documentation"
+   },
+   {
+    "name": "get_latest_provider_version",
+    "description": "Get the latest version of a provider"
+   },
+   {
+    "name": "search_modules",
+    "description": "Search Terraform Registry modules"
+   },
+   {
+    "name": "get_module_details",
+    "description": "Get details of a module"
+   },
+   {
+    "name": "search_policies",
+    "description": "Search Sentinel policies in the registry"
+   },
+   {
+    "name": "search_private_modules",
+    "description": "Search modules in a private registry"
+   },
+   {
+    "name": "list_terraform_orgs",
+    "description": "List HCP Terraform organizations"
+   },
+   {
+    "name": "list_workspaces",
+    "description": "List workspaces"
+   },
+   {
+    "name": "create_workspace",
+    "description": "Create a workspace"
+   },
+   {
+    "name": "list_runs",
+    "description": "List runs in a workspace"
+   }
+  ],
+  "requirements": [
+   "Docker",
+   "TFE_TOKEN for HCP Terraform or Terraform Enterprise features"
+  ],
+  "license": "MPL-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Does the Terraform MCP server need a token?",
+    "answer": "Public Terraform Registry lookups work without one. HCP Terraform and Terraform Enterprise features need a TFE_TOKEN."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. It supports Streamable HTTP, and HashiCorp documents a hosted endpoint at https://mcp.terraform.io/mcp using a bearer token."
+   },
+   {
+    "question": "How is it installed?",
+    "answer": "The README recommends running the hashicorp/terraform-mcp-server Docker image; a standalone binary is also available."
+   }
+  ]
+ },
+ {
+  "slug": "kubernetes",
+  "name": "Kubernetes",
+  "publisher": "containers (Red Hat-led open source project)",
+  "official": false,
+  "category": "cloud-devops",
+  "summary": "A native Go MCP server that lets AI assistants list, inspect, create and delete Kubernetes and OpenShift resources, read pod logs and manage Helm releases.",
+  "description": [
+   "Kubernetes MCP Server, maintained in the containers GitHub organization, is an MCP server for Kubernetes and OpenShift. It is a native Go implementation that talks directly to the Kubernetes API server rather than wrapping kubectl or helm, so no external tools are required.",
+   "It reads your kubeconfig or in-cluster configuration, supports multiple clusters, and can perform create, get, list, update and delete operations on any resource. Pod tools cover listing, logs, exec, top and running images; other tools handle namespaces, events, nodes, OpenShift projects, Helm installs and releases, and optional toolsets for KubeVirt, Kiali and Tekton.",
+   "Toolsets can be enabled selectively to reduce context size, and a read-only mode is available. It is published on npm and PyPI as kubernetes-mcp-server and supports an HTTP mode with optional OAuth/OIDC authentication."
+  ],
+  "repo": "https://github.com/containers/kubernetes-mcp-server",
+  "docs": null,
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Kubeconfig credentials (optional OAuth/OIDC in HTTP mode)",
+  "install": {
+   "claudeCode": "claude mcp add kubernetes -- npx -y kubernetes-mcp-server@latest",
+   "json": {
+    "mcpServers": {
+     "kubernetes": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "kubernetes-mcp-server@latest"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "configuration_view",
+    "description": "Get the current Kubernetes configuration as kubeconfig YAML"
+   },
+   {
+    "name": "namespaces_list",
+    "description": "List Kubernetes namespaces"
+   },
+   {
+    "name": "events_list",
+    "description": "List Kubernetes events"
+   },
+   {
+    "name": "pods_list",
+    "description": "List pods in all namespaces"
+   },
+   {
+    "name": "pods_get",
+    "description": "Get a pod by name"
+   },
+   {
+    "name": "pods_log",
+    "description": "Show logs for a pod"
+   },
+   {
+    "name": "pods_exec",
+    "description": "Execute a command in a pod"
+   },
+   {
+    "name": "pods_top",
+    "description": "Show pod resource usage"
+   },
+   {
+    "name": "resources_list",
+    "description": "List any Kubernetes resource"
+   },
+   {
+    "name": "resources_create_or_update",
+    "description": "Create or update a Kubernetes resource"
+   },
+   {
+    "name": "resources_delete",
+    "description": "Delete a Kubernetes resource"
+   },
+   {
+    "name": "helm_install",
+    "description": "Install a Helm chart"
+   },
+   {
+    "name": "helm_list",
+    "description": "List Helm releases"
+   }
+  ],
+  "requirements": [
+   "Access to a Kubernetes or OpenShift cluster via kubeconfig",
+   "Node.js (npx) or Python (uvx), or the native binary"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Does it need kubectl installed?",
+    "answer": "No. The README states it talks directly to the Kubernetes API server and needs no external tools."
+   },
+   {
+    "question": "Can it run read-only?",
+    "answer": "Yes. It has a read-only option and lets you enable only the toolsets you need."
+   },
+   {
+    "question": "Is this an official Kubernetes project?",
+    "answer": "It is maintained in the containers GitHub organization, not by the Kubernetes project itself."
+   }
+  ]
+ },
+ {
+  "slug": "docker",
+  "name": "Docker MCP Toolkit",
+  "publisher": "Docker",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Docker's MCP Gateway and Toolkit run MCP servers from the Docker catalog in isolated containers and expose them to AI clients through one gateway.",
+  "description": [
+   "The Docker MCP Gateway is a Docker CLI plugin (docker mcp) that powers the MCP Toolkit in Docker Desktop. Each local MCP server from the catalog runs in an isolated container, and AI clients such as VS Code, Cursor and Claude Desktop connect to one gateway instead of configuring every server separately.",
+   "It manages profiles of servers, catalogs, tool allowlists and client connections, keeps secrets in Docker Desktop's secrets management rather than environment variables, and provides built-in OAuth flows, logging and call tracing. The gateway runs over stdio by default, or over a streaming transport on a port to serve several clients.",
+   "With dynamic MCP, the gateway adds management tools so an agent can search the catalog, add or remove servers and set their configuration during a session. An experimental code-mode tool combines tools from several servers into a sandboxed JavaScript tool."
+  ],
+  "repo": "https://github.com/docker/mcp-gateway",
+  "docs": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http",
+   "sse"
+  ],
+  "auth": "Secrets and OAuth managed by Docker Desktop",
+  "install": {
+   "claudeCode": "claude mcp add MCP_DOCKER -- docker mcp gateway run",
+   "json": {
+    "mcpServers": {
+     "MCP_DOCKER": {
+      "command": "docker",
+      "args": [
+       "mcp",
+       "gateway",
+       "run"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "mcp-find",
+    "description": "Search for MCP servers in the catalog by name or description"
+   },
+   {
+    "name": "mcp-add",
+    "description": "Add an MCP server to the current session"
+   },
+   {
+    "name": "mcp-config-set",
+    "description": "Configure settings for an MCP server"
+   },
+   {
+    "name": "mcp-remove",
+    "description": "Remove an MCP server from the session"
+   },
+   {
+    "name": "mcp-exec",
+    "description": "Execute a tool from a server in the session"
+   },
+   {
+    "name": "code-mode",
+    "description": "Create a JavaScript-enabled tool that combines multiple MCP server tools (experimental)"
+   }
+  ],
+  "requirements": [
+   "Docker Desktop 4.59+ with the MCP Toolkit feature enabled"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "What does the Docker MCP Gateway do?",
+    "answer": "It runs catalog MCP servers in isolated containers and exposes them to AI clients through a single gateway."
+   },
+   {
+    "question": "How do I connect a client?",
+    "answer": "Use docker mcp client connect with a client name and profile, or point the client at docker mcp gateway run."
+   },
+   {
+    "question": "Which transports are supported?",
+    "answer": "stdio by default; the gateway can also serve clients over SSE or streaming HTTP on a port."
+   }
+  ]
+ },
+ {
+  "slug": "grafana",
+  "name": "Grafana",
+  "publisher": "Grafana Labs",
+  "official": true,
+  "category": "observability",
+  "summary": "Grafana Labs' MCP server lets AI assistants search dashboards, query Prometheus and Loki data sources, manage incidents and work with alerting in Grafana.",
+  "description": [
+   "mcp-grafana is Grafana Labs' MCP server for Grafana and its surrounding ecosystem. It lets an assistant search dashboards and folders, read and update dashboards, inspect panel queries, and list or check the health of data sources.",
+   "Its tools also query Prometheus metrics and metadata, work with Loki logs, manage Grafana Incident, alerting, OnCall, notebooks, roles and teams, and render dashboard or panel images. Tool categories can be enabled or disabled, and write operations can be turned off.",
+   "It needs a Grafana URL and a service account token, and Grafana 9.0 or later is required for full functionality. It runs via uvx, as a Docker image or as a binary, and supports stdio, SSE and streamable-http transports."
+  ],
+  "repo": "https://github.com/grafana/mcp-grafana",
+  "docs": null,
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "sse",
+   "http"
+  ],
+  "auth": "Grafana service account token",
+  "install": {
+   "claudeCode": "claude mcp add grafana -e GRAFANA_URL=http://localhost:3000 -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<your-service-account-token> -- uvx mcp-grafana",
+   "json": {
+    "mcpServers": {
+     "grafana": {
+      "command": "uvx",
+      "args": [
+       "mcp-grafana"
+      ],
+      "env": {
+       "GRAFANA_URL": "http://localhost:3000",
+       "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your-service-account-token>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "search_dashboards",
+    "description": "Search Grafana dashboards"
+   },
+   {
+    "name": "get_dashboard_by_uid",
+    "description": "Get a dashboard by UID"
+   },
+   {
+    "name": "update_dashboard",
+    "description": "Create or update a dashboard"
+   },
+   {
+    "name": "get_dashboard_panel_queries",
+    "description": "Get the queries behind dashboard panels"
+   },
+   {
+    "name": "list_datasources",
+    "description": "List data sources"
+   },
+   {
+    "name": "check_datasources_health",
+    "description": "Check data source health"
+   },
+   {
+    "name": "query_prometheus",
+    "description": "Run a Prometheus query"
+   },
+   {
+    "name": "list_prometheus_metric_names",
+    "description": "List Prometheus metric names"
+   },
+   {
+    "name": "list_incidents",
+    "description": "List Grafana incidents"
+   },
+   {
+    "name": "create_incident",
+    "description": "Create an incident"
+   },
+   {
+    "name": "list_teams",
+    "description": "List teams"
+   }
+  ],
+  "requirements": [
+   "Grafana 9.0 or later",
+   "Grafana service account token",
+   "uv (for uvx), Docker or the binary"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Which Grafana version is required?",
+    "answer": "Grafana 9.0 or later is required for full functionality."
+   },
+   {
+    "question": "How does it authenticate?",
+    "answer": "With a Grafana service account token set in GRAFANA_SERVICE_ACCOUNT_TOKEN alongside GRAFANA_URL."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. Besides stdio it can run with SSE or streamable-http transports, with optional caller authentication."
+   }
+  ]
+ },
+ {
+  "slug": "mongodb",
+  "name": "MongoDB",
+  "publisher": "MongoDB",
+  "official": true,
+  "category": "databases",
+  "summary": "MongoDB's official MCP server lets AI assistants query, aggregate and update MongoDB collections and manage MongoDB Atlas clusters, users and access lists.",
+  "description": [
+   "The MongoDB MCP Server connects AI assistants to MongoDB databases and to MongoDB Atlas. Database tools cover listing databases and collections, describing schemas, running find and aggregation queries, counting and explaining queries, creating indexes, inserting, updating and deleting documents, and exporting results.",
+   "Atlas tools, enabled with Atlas service account credentials, list and create clusters (including free clusters), and manage projects, database users and access lists. A read-only mode is available and recommended for safer use.",
+   "It is published on npm as mongodb-mcp-server and needs Node.js 22.13 or later, or it can run from the mongodb/mongodb-mcp-server Docker image. Connection details are passed through environment variables such as MDB_MCP_CONNECTION_STRING, and an interactive setup command is provided."
+  ],
+  "repo": "https://github.com/mongodb-js/mongodb-mcp-server",
+  "docs": "https://www.mongodb.com/docs/mcp-server/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "MongoDB connection string and/or Atlas service account credentials",
+  "install": {
+   "claudeCode": "claude mcp add mongodb -e MDB_MCP_CONNECTION_STRING=<your-connection-string> -- npx -y mongodb-mcp-server@latest --readOnly",
+   "json": {
+    "mcpServers": {
+     "MongoDB": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "mongodb-mcp-server@latest",
+       "--readOnly"
+      ],
+      "env": {
+       "MDB_MCP_CONNECTION_STRING": "<your-connection-string>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "find",
+    "description": "Run a find query against a MongoDB collection"
+   },
+   {
+    "name": "aggregate",
+    "description": "Run an aggregation against a collection"
+   },
+   {
+    "name": "count",
+    "description": "Count documents in a collection"
+   },
+   {
+    "name": "list-databases",
+    "description": "List all databases for a connection"
+   },
+   {
+    "name": "list-collections",
+    "description": "List collections in a database"
+   },
+   {
+    "name": "collection-schema",
+    "description": "Describe the schema for a collection"
+   },
+   {
+    "name": "insert-many",
+    "description": "Insert documents into a collection"
+   },
+   {
+    "name": "update-many",
+    "description": "Update documents matching a filter"
+   },
+   {
+    "name": "delete-many",
+    "description": "Delete documents matching a filter"
+   },
+   {
+    "name": "create-index",
+    "description": "Create an index for a collection"
+   },
+   {
+    "name": "explain",
+    "description": "Explain a query's execution plan"
+   },
+   {
+    "name": "atlas-list-clusters",
+    "description": "List MongoDB Atlas clusters"
+   },
+   {
+    "name": "atlas-create-free-cluster",
+    "description": "Create a free MongoDB Atlas cluster"
+   }
+  ],
+  "requirements": [
+   "Node.js 22.13.0 or later (or Docker)",
+   "MongoDB connection string or Atlas service account"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": "mongodb",
+  "faq": [
+   {
+    "question": "Can I use it read-only?",
+    "answer": "Yes. Start it with the --readOnly flag to disable write operations."
+   },
+   {
+    "question": "Does it work with MongoDB Atlas?",
+    "answer": "Yes. With Atlas service account client ID and secret, it can list and create clusters and manage users and access lists."
+   },
+   {
+    "question": "What are the requirements?",
+    "answer": "Node.js 22.13.0 or later, or Docker, plus a MongoDB connection string or Atlas credentials."
+   }
+  ]
+ },
+ {
+  "slug": "postgres",
+  "name": "Postgres MCP Pro",
+  "publisher": "Crystal DBA",
+  "official": false,
+  "category": "databases",
+  "summary": "Postgres MCP Pro from Crystal DBA lets AI assistants run SQL, explain queries, check database health and get index tuning advice for PostgreSQL.",
+  "description": [
+   "Postgres MCP Pro is an open source MCP server for PostgreSQL built by Crystal DBA. Beyond running SQL, it focuses on database performance: it can analyze database health, find slow queries, and recommend indexes using workload analysis and simulated hypothetical indexes.",
+   "Its tools list schemas and objects, show object details, execute SQL, explain query plans, report top queries, and analyze workloads or specific queries for index recommendations. An access mode setting chooses between unrestricted access for development and a restricted, read-only mode intended for production.",
+   "It connects with a DATABASE_URI and runs from the crystaldba/postgres-mcp Docker image or as a Python package via pipx, uv or uvx. It supports stdio, SSE and Streamable HTTP; the network transports have no built-in authentication. It is not an official PostgreSQL project server."
+  ],
+  "repo": "https://github.com/crystaldba/postgres-mcp",
+  "docs": null,
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "sse",
+   "http"
+  ],
+  "auth": "PostgreSQL connection string (DATABASE_URI)",
+  "install": {
+   "claudeCode": "claude mcp add postgres -e DATABASE_URI=<your-database-uri> -- uvx postgres-mcp --access-mode=unrestricted",
+   "json": {
+    "mcpServers": {
+     "postgres": {
+      "command": "uvx",
+      "args": [
+       "postgres-mcp",
+       "--access-mode=unrestricted"
+      ],
+      "env": {
+       "DATABASE_URI": "<your-database-uri>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "list_schemas",
+    "description": "List schemas in the database"
+   },
+   {
+    "name": "list_objects",
+    "description": "List tables, views and other objects in a schema"
+   },
+   {
+    "name": "get_object_details",
+    "description": "Show details of a database object"
+   },
+   {
+    "name": "execute_sql",
+    "description": "Execute a SQL statement"
+   },
+   {
+    "name": "explain_query",
+    "description": "Show the execution plan for a query"
+   },
+   {
+    "name": "get_top_queries",
+    "description": "Report the slowest or most resource-intensive queries"
+   },
+   {
+    "name": "analyze_workload_indexes",
+    "description": "Recommend indexes for the overall workload"
+   },
+   {
+    "name": "analyze_query_indexes",
+    "description": "Recommend indexes for specific queries"
+   },
+   {
+    "name": "analyze_db_health",
+    "description": "Run database health checks"
+   }
+  ],
+  "requirements": [
+   "Docker or Python 3.12+",
+   "PostgreSQL database"
+  ],
+  "license": "MIT",
+  "appSlug": "postgresql",
+  "faq": [
+   {
+    "question": "Is Postgres MCP Pro official?",
+    "answer": "No. It is maintained by Crystal DBA, not by the PostgreSQL project."
+   },
+   {
+    "question": "Can it run read-only?",
+    "answer": "Yes. The restricted access mode limits it to read-only operations for production use."
+   },
+   {
+    "question": "Which transports does it support?",
+    "answer": "stdio, SSE and Streamable HTTP; the SSE and HTTP transports have no authentication."
+   }
+  ]
+ },
+ {
+  "slug": "redis",
+  "name": "Redis",
+  "publisher": "Redis",
+  "official": true,
+  "category": "databases",
+  "summary": "Redis's official MCP server lets AI assistants read and write Redis strings, hashes, lists, sets, sorted sets, streams and JSON using natural language.",
+  "description": [
+   "The Redis MCP Server is a natural language interface that lets AI agents manage and search data in Redis. It is maintained by Redis and works with any MCP client.",
+   "Its tools cover the main Redis data structures: strings with expiration, hashes (including vector embeddings), lists, sets, sorted sets, pub/sub, streams with consumer groups, and JSON documents, plus a docs tool that searches Redis documentation. Exposed tools can be restricted with the MCP_REDIS_ALLOWED_TOOLS allowlist.",
+   "It is published on PyPI as redis-mcp-server and is typically run with uvx, or from Docker. It connects using a Redis URL or individual settings, and supports EntraID authentication for Azure Managed Redis. The README documents the stdio transport."
+  ],
+  "repo": "https://github.com/redis/mcp-redis",
+  "docs": null,
+  "remoteUrl": null,
+  "transports": [
+   "stdio"
+  ],
+  "auth": "Redis credentials or URL; EntraID for Azure Managed Redis",
+  "install": {
+   "claudeCode": "claude mcp add redis -- uvx --from redis-mcp-server@latest redis-mcp-server --url redis://localhost:6379/0",
+   "json": {
+    "mcpServers": {
+     "RedisMCPServer": {
+      "command": "uvx",
+      "args": [
+       "--from",
+       "redis-mcp-server@latest",
+       "redis-mcp-server",
+       "--url",
+       "redis://localhost:6379/0"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "get",
+    "description": "Get a string value"
+   },
+   {
+    "name": "set",
+    "description": "Set a string value, optionally with expiration"
+   },
+   {
+    "name": "hget",
+    "description": "Get a field from a hash"
+   },
+   {
+    "name": "hgetall",
+    "description": "Get all fields of a hash"
+   },
+   {
+    "name": "dbsize",
+    "description": "Return the number of keys in the database"
+   }
+  ],
+  "requirements": [
+   "uv (uvx) or Docker",
+   "Redis server"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Which data types does it support?",
+    "answer": "Strings, hashes, lists, sets, sorted sets, pub/sub, streams and JSON documents."
+   },
+   {
+    "question": "Can I limit which tools are exposed?",
+    "answer": "Yes. Set MCP_REDIS_ALLOWED_TOOLS to a comma-separated allowlist of tool names."
+   },
+   {
+    "question": "Does it support remote HTTP connections?",
+    "answer": "The README documents stdio; it says streamable HTTP support will be added."
+   }
+  ]
+ },
+ {
+  "slug": "neon",
+  "name": "Neon",
+  "publisher": "Neon",
+  "official": true,
+  "category": "databases",
+  "summary": "Neon's MCP server lets AI assistants create and manage Neon Postgres projects and branches, run SQL and plan schema migrations using natural language.",
+  "description": [
+   "The Neon MCP Server connects AI assistants to the Neon serverless Postgres platform. It lets you manage projects, branches and compute endpoints, run SQL queries and transactions, inspect table schemas, and compare database schemas between branches.",
+   "It includes workflows for safer changes: preparing a database migration on a temporary branch and then completing it, and preparing query tuning. Tools can be limited by category with query parameters on the server URL, and a read-only option is available.",
+   "Neon hosts the server at https://mcp.neon.tech/mcp using stateless Streamable HTTP, with authentication by OAuth or by a Neon API key in the Authorization header. The legacy SSE endpoints now return 410 Gone. The neon init command can configure Cursor, VS Code and Claude Code automatically."
+  ],
+  "repo": "https://github.com/neondatabase/mcp-server-neon",
+  "docs": "https://neon.com/docs/ai/neon-mcp-server",
+  "remoteUrl": "https://mcp.neon.tech/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth or Neon API key",
+  "install": {
+   "claudeCode": "claude mcp add --transport http neon https://mcp.neon.tech/mcp",
+   "json": {
+    "mcpServers": {
+     "Neon": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "mcp-remote",
+       "https://mcp.neon.tech/mcp"
+      ]
+     }
+    }
+   },
+   "remote": "https://mcp.neon.tech/mcp"
+  },
+  "tools": [
+   {
+    "name": "list_projects",
+    "description": "List Neon projects"
+   },
+   {
+    "name": "create_project",
+    "description": "Create a Neon project"
+   },
+   {
+    "name": "describe_project",
+    "description": "Describe a project"
+   },
+   {
+    "name": "create_branch",
+    "description": "Create a branch"
+   },
+   {
+    "name": "delete_branch",
+    "description": "Delete a branch"
+   },
+   {
+    "name": "get_connection_string",
+    "description": "Get a database connection string"
+   },
+   {
+    "name": "run_sql",
+    "description": "Run a SQL query"
+   },
+   {
+    "name": "run_sql_transaction",
+    "description": "Run SQL statements in a transaction"
+   },
+   {
+    "name": "get_database_tables",
+    "description": "List tables in a database"
+   },
+   {
+    "name": "describe_table_schema",
+    "description": "Describe a table schema"
+   },
+   {
+    "name": "prepare_database_migration",
+    "description": "Prepare a schema migration on a temporary branch"
+   },
+   {
+    "name": "complete_database_migration",
+    "description": "Apply a prepared migration"
+   },
+   {
+    "name": "compare_database_schema",
+    "description": "Compare schemas between branches"
+   }
+  ],
+  "requirements": [
+   "Neon account",
+   "Node.js 18+ (for npx-based setup)"
+  ],
+  "license": "MIT",
+  "appSlug": "neon",
+  "faq": [
+   {
+    "question": "Is the Neon MCP server hosted?",
+    "answer": "Yes. Neon runs it at https://mcp.neon.tech/mcp over Streamable HTTP."
+   },
+   {
+    "question": "How does it authenticate?",
+    "answer": "With OAuth in the browser, or with a Neon API key passed in the Authorization header."
+   },
+   {
+    "question": "Is SSE still supported?",
+    "answer": "No. The deprecated /sse and /message endpoints return 410 Gone."
+   }
+  ]
+ },
+ {
+  "slug": "vercel",
+  "name": "Vercel",
+  "publisher": "Vercel",
+  "official": true,
+  "category": "cloud-devops",
+  "summary": "Vercel's official remote MCP server lets AI assistants search Vercel docs, manage projects and deployments, read runtime logs and query Web Analytics.",
+  "description": [
+   "Vercel MCP is Vercel's official MCP server, a remote server with OAuth hosted at https://mcp.vercel.com. It gives AI tools secure access to your Vercel teams and projects without a local install.",
+   "Its tools let an assistant search and navigate Vercel documentation, list teams and projects, inspect deployments, read runtime logs and errors, fetch protected Vercel URLs, and query visitors, page views and custom events from Web Analytics.",
+   "It implements the MCP Authorization and Streamable HTTP specifications. Only clients that use a Client ID Metadata Document or have been reviewed by Vercel can connect; supported clients include Claude Code, Claude.ai, ChatGPT, Codex CLI, Cursor, VS Code and Windsurf. It is available on all plans, subject to Vercel's AI Product Terms."
+  ],
+  "repo": null,
+  "docs": "https://vercel.com/docs/agent-resources/vercel-mcp",
+  "remoteUrl": "https://mcp.vercel.com",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth",
+  "install": {
+   "claudeCode": "claude mcp add --transport http vercel https://mcp.vercel.com",
+   "json": {
+    "mcpServers": {
+     "vercel": {
+      "command": "npx",
+      "args": [
+       "mcp-remote",
+       "https://mcp.vercel.com"
+      ]
+     }
+    }
+   },
+   "remote": "https://mcp.vercel.com"
+  },
+  "tools": [
+   {
+    "name": "list_teams",
+    "description": "List your Vercel teams"
+   },
+   {
+    "name": "list_projects",
+    "description": "List projects"
+   },
+   {
+    "name": "get_project",
+    "description": "Get project details"
+   },
+   {
+    "name": "list_deployments",
+    "description": "List deployments"
+   },
+   {
+    "name": "get_deployment",
+    "description": "Get deployment details"
+   },
+   {
+    "name": "get_runtime_logs",
+    "description": "Read runtime logs"
+   },
+   {
+    "name": "get_runtime_errors",
+    "description": "Read runtime errors"
+   },
+   {
+    "name": "web_fetch_vercel_url",
+    "description": "Fetch a Vercel deployment URL, including protected ones"
+   }
+  ],
+  "requirements": [
+   "Vercel account",
+   "A supported MCP client"
+  ],
+  "license": null,
+  "appSlug": "vercel",
+  "faq": [
+   {
+    "question": "Is Vercel MCP free?",
+    "answer": "Vercel states it is available on all plans, subject to its AI Product Terms."
+   },
+   {
+    "question": "How do I connect Claude Code?",
+    "answer": "Run claude mcp add --transport http vercel https://mcp.vercel.com and complete the OAuth flow."
+   },
+   {
+    "question": "Can any MCP client connect?",
+    "answer": "Only clients using a Client ID Metadata Document or reviewed and approved by Vercel."
+   }
+  ]
+ },
+ {
+  "slug": "hubspot",
+  "name": "HubSpot",
+  "publisher": "HubSpot",
+  "official": true,
+  "category": "crm-sales",
+  "summary": "Lets an AI assistant search, read, create and update HubSpot CRM records such as contacts, companies, deals and tickets through HubSpot's hosted server.",
+  "description": [
+   "The remote HubSpot MCP server is a publicly hosted endpoint that connects external AI tools and agents to a HubSpot account. It lets an agent read, write and update CRM records, including contacts, companies, deals and tickets, acting on behalf of the signed-in user. HubSpot's own AI connectors for Claude, ChatGPT, Microsoft Copilot and Gemini are powered by this server.",
+   "HubSpot positions it for tasks such as pulling contact lists that match criteria, summarizing pipeline status, turning meeting notes into record updates and analyzing closed-lost deals. Beyond CRM objects, the documented tool list covers properties, pipelines, campaigns, conversations, marketing email, landing and website pages, blog posts and social posts.",
+   "Connection uses OAuth: you add the server URL in your MCP client and sign in to HubSpot when prompted. Tool availability depends on your HubSpot subscription, user permissions and account configuration, and write tools ask for explicit confirmation before creating or updating records."
+  ],
+  "repo": null,
+  "docs": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server",
+  "remoteUrl": "https://mcp.hubspot.com",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth",
+  "install": {
+   "claudeCode": "claude mcp add --transport http hubspot https://mcp.hubspot.com",
+   "remote": "https://mcp.hubspot.com"
+  },
+  "tools": [
+   {
+    "name": "get_user_details",
+    "description": "Check which tools and objects are available for the connected account"
+   },
+   {
+    "name": "search_crm_objects",
+    "description": "Search CRM records"
+   },
+   {
+    "name": "get_crm_objects",
+    "description": "Retrieve CRM records"
+   },
+   {
+    "name": "manage_crm_objects",
+    "description": "Create or update CRM records or activities after user confirmation"
+   },
+   {
+    "name": "query_crm_data",
+    "description": "Query CRM data using SQL with HubSpot-specific extensions"
+   },
+   {
+    "name": "search_properties",
+    "description": "Search CRM property definitions"
+   },
+   {
+    "name": "manage_custom_pipelines",
+    "description": "Manage custom pipelines"
+   },
+   {
+    "name": "search_owners",
+    "description": "Search record owners"
+   },
+   {
+    "name": "read_campaign_data",
+    "description": "Read campaign engagement and deal data"
+   },
+   {
+    "name": "search_conversations",
+    "description": "Search inbox conversations"
+   },
+   {
+    "name": "manage_marketing_email",
+    "description": "Create and edit marketing emails"
+   },
+   {
+    "name": "manage_blog_post",
+    "description": "Create, edit and publish blog posts"
+   }
+  ],
+  "requirements": [
+   "HubSpot account",
+   "MCP client with OAuth support"
+  ],
+  "license": null,
+  "appSlug": "hubspot",
+  "faq": [
+   {
+    "question": "Is the HubSpot MCP server official?",
+    "answer": "Yes. It is hosted by HubSpot at mcp.hubspot.com and also powers HubSpot's AI connectors for Claude, ChatGPT, Copilot and Gemini."
+   },
+   {
+    "question": "How do I authenticate?",
+    "answer": "Add the server URL to your MCP client and sign in to HubSpot when prompted. The client handles the OAuth flow, so no tokens need to be managed manually."
+   },
+   {
+    "question": "Why are some tools missing?",
+    "answer": "Tool availability varies by HubSpot subscription, user permissions and account configuration. HubSpot recommends running get_user_details after connecting to see what is available."
+   }
+  ]
+ },
+ {
+  "slug": "zapier",
+  "name": "Zapier",
+  "publisher": "Zapier",
+  "official": true,
+  "category": "productivity",
+  "summary": "Connects an AI assistant to Zapier's 9,000+ app integrations so it can find, enable and run actions such as sending messages or creating tasks.",
+  "description": [
+   "Zapier MCP is a hosted MCP server that connects MCP-aware clients such as Claude, ChatGPT, Cursor and VS Code to Zapier's app integrations. Zapier holds the third-party credentials, token refresh and retries, so the AI client never handles an app's API key directly; each call runs through your existing Zapier app connections.",
+   "New servers run in agentic mode, where the client gets a fixed set of meta-tools to discover, enable and execute Zapier actions as requests come up, plus skills and workflow building. Managed mode instead exposes one tool per action that you configure at mcp.zapier.com.",
+   "Every client connects to a single endpoint over Streamable HTTP only; SSE-only clients cannot connect. Supported clients sign in with OAuth, while unlisted clients and custom code use a connection token. Successful tool calls consume tasks from your Zapier plan's allowance, with no separate MCP billing."
+  ],
+  "repo": null,
+  "docs": "https://docs.zapier.com/mcp/home",
+  "remoteUrl": "https://mcp.zapier.com/api/v1/connect",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth or connection token",
+  "install": {
+   "claudeCode": "claude mcp add --transport http \"Zapier-MCP\" https://mcp.zapier.com/api/v1/connect",
+   "remote": "https://mcp.zapier.com/api/v1/connect"
+  },
+  "tools": [
+   {
+    "name": "discover_zapier_actions",
+    "description": "Search for apps and actions available to add"
+   },
+   {
+    "name": "enable_zapier_action",
+    "description": "Enable a specific action as a callable tool"
+   },
+   {
+    "name": "inspect_zapier_actions",
+    "description": "List enabled actions and what is needed to run them"
+   },
+   {
+    "name": "execute_zapier_read_action",
+    "description": "Run a read or search action"
+   },
+   {
+    "name": "execute_zapier_write_action",
+    "description": "Run a write action such as sending a message"
+   },
+   {
+    "name": "auto_provision_mcp",
+    "description": "Provision tools from existing Zapier app connections"
+   },
+   {
+    "name": "list_zapier_connections",
+    "description": "List app connections available for an app"
+   },
+   {
+    "name": "manage_zapier_connections",
+    "description": "Add a connection or set an app's default connection"
+   },
+   {
+    "name": "get_configuration_url",
+    "description": "Return the URL of the Zapier MCP configuration page"
+   },
+   {
+    "name": "list_zapier_skills",
+    "description": "List saved Zapier skills"
+   }
+  ],
+  "requirements": [
+   "Zapier account",
+   "MCP client supporting Streamable HTTP"
+  ],
+  "license": null,
+  "appSlug": "zapier",
+  "faq": [
+   {
+    "question": "How is Zapier MCP billed?",
+    "answer": "It runs on your existing Zapier plan with no separate MCP billing. Successful tool calls use tasks from your plan's allowance; failed calls do not. Zapier announced a free period from November 23, 2026 to January 5, 2027."
+   },
+   {
+    "question": "Does it support SSE?",
+    "answer": "No. Zapier MCP supports Streamable HTTP only, at https://mcp.zapier.com/api/v1/connect."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "In agentic mode, 16 meta-tools for discovering, enabling and running actions, managing app connections and skills. In managed mode, one tool per configured action."
+   }
+  ]
+ },
+ {
+  "slug": "n8n",
+  "name": "n8n",
+  "publisher": "n8n",
+  "official": true,
+  "category": "productivity",
+  "summary": "Lets an AI assistant search, build, validate, test and run n8n workflows on your own n8n instance through its built-in instance-level MCP server.",
+  "description": [
+   "n8n includes a built-in, instance-level MCP server that lets MCP clients such as Claude Desktop, Claude Code, Codex, Cursor and ChatGPT connect to an n8n instance. Clients can run existing workflows and, from n8n 2.13.0, build and edit workflows, with tools for nodes, validation, executions, data tables, agents and skills.",
+   "Access is opt-in: an instance owner or admin enables MCP under Settings > Instance-level MCP, and each workflow must be enabled individually, except search_workflows, which returns previews of every workflow the user can view. The endpoint URL ends in /mcp-server/http, and clients authenticate with OAuth (recommended) or a personal access token sent as a bearer header.",
+   "This differs from the MCP Server Trigger node, which turns a single workflow into its own MCP server. Self-hosted instances can remove the feature entirely with N8N_DISABLED_MODULES=mcp."
+  ],
+  "repo": "https://github.com/n8n-io/n8n",
+  "docs": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/",
+  "remoteUrl": null,
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth or n8n MCP access token",
+  "install": {
+   "claudeCode": "claude mcp add --transport http n8n https://<your-n8n-domain>/mcp-server/http",
+   "remote": "https://<your-n8n-domain>/mcp-server/http"
+  },
+  "tools": [
+   {
+    "name": "search_workflows",
+    "description": "Search workflows the user can view and return previews"
+   },
+   {
+    "name": "get_workflow_details",
+    "description": "Get details of an MCP-enabled workflow"
+   },
+   {
+    "name": "execute_workflow",
+    "description": "Run a workflow, by default its published version"
+   },
+   {
+    "name": "test_workflow",
+    "description": "Test a workflow"
+   },
+   {
+    "name": "publish_workflow",
+    "description": "Publish a workflow"
+   },
+   {
+    "name": "search_workflow_executions",
+    "description": "Search workflow executions"
+   },
+   {
+    "name": "search_nodes",
+    "description": "Search available n8n nodes"
+   },
+   {
+    "name": "validate_workflow",
+    "description": "Validate a workflow definition"
+   },
+   {
+    "name": "create_workflow_from_code",
+    "description": "Create a workflow from code"
+   },
+   {
+    "name": "update_workflow",
+    "description": "Update a workflow"
+   },
+   {
+    "name": "search_data_tables",
+    "description": "Search data tables"
+   },
+   {
+    "name": "list_credentials",
+    "description": "List credentials"
+   }
+  ],
+  "requirements": [
+   "n8n Cloud or self-hosted instance",
+   "Instance owner or admin to enable MCP access"
+  ],
+  "license": null,
+  "appSlug": "n8n",
+  "faq": [
+   {
+    "question": "Is the n8n MCP server built in?",
+    "answer": "Yes. It is part of n8n on Cloud and self-hosted instances and is enabled under Settings > Instance-level MCP."
+   },
+   {
+    "question": "Can clients see all my workflows?",
+    "answer": "No. Each workflow must be enabled for MCP individually. The exception is search_workflows, which returns previews of workflows the user has permission to view."
+   },
+   {
+    "question": "How do clients authenticate?",
+    "answer": "With OAuth (recommended) or an API key: a personal access token sent as an Authorization: Bearer header."
+   }
+  ]
+ },
+ {
+  "slug": "asana",
+  "name": "Asana",
+  "publisher": "Asana",
+  "official": true,
+  "category": "productivity",
+  "summary": "Gives an AI assistant access to the Asana Work Graph to search, create and update tasks, projects, portfolios, status updates and comments.",
+  "description": [
+   "Asana offers a hosted MCP server that lets AI assistants and other applications access the Asana Work Graph. Through it an assistant can find and manage tasks and projects in natural language, generate reports and summaries, and analyze project data, for example listing incomplete tasks due this week or posting a project status update.",
+   "The V2 server is available at https://mcp.asana.com/v2/mcp and requires a client that supports Streamable HTTP and OAuth. You authorize access with your Asana account when connecting; some clients also need a client ID and secret from an OAuth app created in the Asana developer console. The older beta SSE endpoint is deprecated.",
+   "Asana documents read tools for tasks, projects, portfolios, users, teams, tables and records, and write tools for creating and updating them. Enterprise+ admins can allow or block individual MCP clients through app management."
+  ],
+  "repo": null,
+  "docs": "https://developers.asana.com/docs/using-asanas-mcp-server",
+  "remoteUrl": "https://mcp.asana.com/v2/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth",
+  "install": {
+   "claudeCode": "claude mcp add --transport http --client-id <your-client-id> --client-secret --callback-port 8080 asana https://mcp.asana.com/v2/mcp",
+   "remote": "https://mcp.asana.com/v2/mcp"
+  },
+  "tools": [
+   {
+    "name": "search_objects",
+    "description": "Search tasks, projects, portfolios, goals, users and other objects by name"
+   },
+   {
+    "name": "get_task",
+    "description": "Return task details including comments and subtasks"
+   },
+   {
+    "name": "get_tasks",
+    "description": "List tasks by project, section, tag or assignee"
+   },
+   {
+    "name": "get_my_tasks",
+    "description": "Return tasks assigned to the authenticated user"
+   },
+   {
+    "name": "search_tasks",
+    "description": "Advanced task search with filters (Premium accounts)"
+   },
+   {
+    "name": "get_project",
+    "description": "Return project details"
+   },
+   {
+    "name": "get_status_overview",
+    "description": "Return an aggregated status report for projects or portfolios"
+   },
+   {
+    "name": "create_tasks",
+    "description": "Create up to 50 tasks per call"
+   },
+   {
+    "name": "update_tasks",
+    "description": "Update up to 50 tasks per call"
+   },
+   {
+    "name": "create_project",
+    "description": "Create a project with sections and tasks"
+   },
+   {
+    "name": "add_comment",
+    "description": "Add a comment to a task"
+   },
+   {
+    "name": "create_project_status_update",
+    "description": "Post a status update to a project or portfolio"
+   }
+  ],
+  "requirements": [
+   "Asana account",
+   "MCP client with Streamable HTTP and OAuth support"
+  ],
+  "license": null,
+  "appSlug": "asana",
+  "faq": [
+   {
+    "question": "What is the Asana MCP server URL?",
+    "answer": "The V2 server is at https://mcp.asana.com/v2/mcp. The beta SSE endpoint at https://mcp.asana.com/sse is deprecated."
+   },
+   {
+    "question": "Do I need my own OAuth app?",
+    "answer": "Some clients handle this for you. Others, including Claude Code per Asana's guide, need a client ID and secret from an OAuth app created in the Asana developer console."
+   },
+   {
+    "question": "Can admins block it?",
+    "answer": "Yes. Enterprise+ and Legacy Enterprise customers can allow or block MCP clients through Asana app management."
+   }
+  ]
+ },
+ {
+  "slug": "google-workspace",
+  "name": "Google Workspace",
+  "publisher": "Taylor Wilsdon (community)",
+  "official": false,
+  "category": "productivity",
+  "summary": "Lets an AI assistant work with Gmail, Drive, Calendar, Docs, Sheets, Slides, Forms, Tasks, Contacts and Chat through one community-built MCP server.",
+  "description": [
+   "Google Workspace MCP (workspace-mcp) is a community-maintained, MIT-licensed server, not a Google product. It connects AI assistants to Google Workspace services including Gmail, Drive, Calendar, Docs, Sheets, Slides, Forms, Tasks, Contacts and Chat, with more than 120 tools behind a single server.",
+   "Tools are grouped into core, extended and complete tiers, and you can load only selected services, for example gmail, drive and calendar. A read-only mode is available. The server runs locally over stdio for older clients or over streamable HTTP, where it supports OAuth 2.1 multi-user authentication and stateless container deployment.",
+   "You supply your own Google Cloud OAuth client credentials through GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET. The project also ships a command-line interface for use alongside coding agents."
+  ],
+  "repo": "https://github.com/taylorwilsdon/google_workspace_mcp",
+  "docs": "https://workspacemcp.com/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Google OAuth client credentials (OAuth 2.0 / 2.1)",
+  "install": {
+   "claudeCode": "claude mcp add --transport http workspace-mcp http://localhost:8000/mcp",
+   "json": {
+    "mcpServers": {
+     "google-workspace": {
+      "command": "uvx",
+      "args": [
+       "workspace-mcp",
+       "--tool-tier",
+       "core"
+      ],
+      "env": {
+       "GOOGLE_OAUTH_CLIENT_ID": "<your-client-id>",
+       "GOOGLE_OAUTH_CLIENT_SECRET": "<your-client-secret>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "search_gmail_messages",
+    "description": "Search Gmail messages"
+   },
+   {
+    "name": "get_gmail_message_content",
+    "description": "Get the content of a Gmail message"
+   },
+   {
+    "name": "send_gmail_message",
+    "description": "Send an email"
+   },
+   {
+    "name": "draft_gmail_message",
+    "description": "Create a draft email"
+   },
+   {
+    "name": "search_drive_files",
+    "description": "Search Google Drive files"
+   },
+   {
+    "name": "get_drive_file_content",
+    "description": "Read a Drive file's content"
+   },
+   {
+    "name": "create_drive_file",
+    "description": "Create a file in Drive"
+   },
+   {
+    "name": "list_calendars",
+    "description": "List calendars"
+   },
+   {
+    "name": "get_events",
+    "description": "Get calendar events"
+   },
+   {
+    "name": "manage_event",
+    "description": "Create, update or delete calendar events"
+   },
+   {
+    "name": "get_doc_content",
+    "description": "Read a Google Doc"
+   },
+   {
+    "name": "create_doc",
+    "description": "Create a Google Doc"
+   }
+  ],
+  "requirements": [
+   "Python 3.11+",
+   "uv / uvx",
+   "Google Cloud OAuth client ID and secret"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is this an official Google server?",
+    "answer": "No. It is a community project maintained by Taylor Wilsdon and released under the MIT license."
+   },
+   {
+    "question": "Can I limit which tools load?",
+    "answer": "Yes. Use --tool-tier core, extended or complete, or --tools to pick services such as gmail, drive and calendar. A read-only mode is also available."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. It can run over streamable HTTP with OAuth 2.1, and clients such as Claude Code connect to its /mcp endpoint, for example http://localhost:8000/mcp."
+   }
+  ]
+ },
+ {
+  "slug": "obsidian",
+  "name": "Obsidian",
+  "publisher": "Markus Pfundstein (community)",
+  "official": false,
+  "category": "productivity",
+  "summary": "Lets an AI assistant list, read, search, append to, patch and delete notes in an Obsidian vault via the Local REST API community plugin.",
+  "description": [
+   "mcp-obsidian is a community-built MCP server that connects AI assistants to an Obsidian vault. It is not made by Obsidian; it works through the Local REST API community plugin, which must be installed and enabled in Obsidian so the server can reach the vault.",
+   "The server exposes tools to list files in the vault or a folder, read a note, search across all files, append content to a new or existing file, insert content relative to a heading, block reference or frontmatter field, and delete files. Typical uses include summarizing meeting notes, finding every note that mentions a topic, or writing a new summary note.",
+   "Configuration uses the plugin's API key through OBSIDIAN_API_KEY, with optional OBSIDIAN_HOST and OBSIDIAN_PORT (defaults 127.0.0.1 and 27124). The server runs with uvx and requires Python 3.11 or newer."
+  ],
+  "repo": "https://github.com/MarkusPfundstein/mcp-obsidian",
+  "docs": null,
+  "remoteUrl": null,
+  "transports": [
+   "stdio"
+  ],
+  "auth": "Obsidian Local REST API key",
+  "install": {
+   "claudeCode": "claude mcp add mcp-obsidian -e OBSIDIAN_API_KEY=<your-api-key> -- uvx mcp-obsidian",
+   "json": {
+    "mcpServers": {
+     "mcp-obsidian": {
+      "command": "uvx",
+      "args": [
+       "mcp-obsidian"
+      ],
+      "env": {
+       "OBSIDIAN_API_KEY": "<your-api-key>",
+       "OBSIDIAN_HOST": "127.0.0.1",
+       "OBSIDIAN_PORT": "27124"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "list_files_in_vault",
+    "description": "List files and directories in the vault root"
+   },
+   {
+    "name": "list_files_in_dir",
+    "description": "List files and directories in a specific folder"
+   },
+   {
+    "name": "get_file_contents",
+    "description": "Return the content of a single file"
+   },
+   {
+    "name": "search",
+    "description": "Search all files for a text query"
+   },
+   {
+    "name": "patch_content",
+    "description": "Insert content relative to a heading, block reference or frontmatter field"
+   },
+   {
+    "name": "append_content",
+    "description": "Append content to a new or existing file"
+   },
+   {
+    "name": "delete_file",
+    "description": "Delete a file or directory"
+   }
+  ],
+  "requirements": [
+   "Python 3.11+",
+   "uv / uvx",
+   "Obsidian with the Local REST API community plugin"
+  ],
+  "license": "MIT",
+  "appSlug": "obsidian",
+  "faq": [
+   {
+    "question": "Is this made by Obsidian?",
+    "answer": "No. It is a community server that relies on the Local REST API community plugin for Obsidian."
+   },
+   {
+    "question": "What do I need to configure?",
+    "answer": "Install and enable the Local REST API plugin, copy its API key, and set OBSIDIAN_API_KEY. Host and port default to 127.0.0.1 and 27124."
+   },
+   {
+    "question": "Can it delete notes?",
+    "answer": "Yes. The delete_file tool removes a file or directory from the vault, so review tool calls before approving them."
+   }
+  ]
+ },
+ {
+  "slug": "home-assistant",
+  "name": "Home Assistant",
+  "publisher": "Home Assistant",
+  "official": true,
+  "category": "smart-home",
+  "summary": "Lets AI apps such as Claude or ChatGPT read the state of your home and control exposed Home Assistant devices through the built-in MCP integration.",
+  "description": [
+   "The Model Context Protocol integration turns Home Assistant itself into an MCP server, so an AI app such as Claude or ChatGPT can see the current state of your home and control devices. It is part of Home Assistant and is added under Settings > Devices & services, or enabled from Settings > System > AI.",
+   "Tools come in sets. Device control reads and controls only the entities you expose to voice assistants. The Home Assistant set, for administrators only, can read all entities, logs and history, list and reload integrations, and perform any action. Integrations such as KNX can add their own sets, and each set has its own URL besides the main /api/mcp URL.",
+   "Options include a read-only mode and requiring an administrator account. Authentication follows the MCP standard with OAuth 2.0 and PKCE. Cloud-based apps, including Claude Desktop, need your instance to be reachable from the internet."
+  ],
+  "repo": "https://github.com/home-assistant/core",
+  "docs": "https://www.home-assistant.io/integrations/mcp_server/",
+  "remoteUrl": null,
+  "transports": [
+   "http"
+  ],
+  "auth": "OAuth 2.0 with PKCE (Home Assistant login)",
+  "install": {
+   "remote": "https://<your-home-assistant-url>/api/mcp"
+  },
+  "tools": [
+   {
+    "name": "homeassistant__GetLiveContext",
+    "description": "Get the live state of exposed entities"
+   },
+   {
+    "name": "homeassistant__call_action",
+    "description": "Perform a Home Assistant action"
+   },
+   {
+    "name": "homeassistant__search_actions",
+    "description": "Search available actions"
+   },
+   {
+    "name": "homeassistant__render_template",
+    "description": "Render a template"
+   },
+   {
+    "name": "history__get_history",
+    "description": "Get entity history"
+   },
+   {
+    "name": "system_log__get_entries",
+    "description": "Get system log entries"
+   },
+   {
+    "name": "config__get_config_entries",
+    "description": "Get config entries"
+   },
+   {
+    "name": "config__reload_config_entry",
+    "description": "Reload a config entry"
+   },
+   {
+    "name": "search__search",
+    "description": "Search Home Assistant"
+   },
+   {
+    "name": "llm__GetDateTime",
+    "description": "Get the current date and time"
+   }
+  ],
+  "requirements": [
+   "Home Assistant instance",
+   "Internet-reachable instance for cloud AI apps (for example Home Assistant Cloud)"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is this an official Home Assistant feature?",
+    "answer": "Yes. Model Context Protocol is a built-in Home Assistant integration in which Home Assistant acts as the MCP server."
+   },
+   {
+    "question": "Can I limit what the AI can do?",
+    "answer": "Yes. Choose which sets of AI tools the main URL exposes, turn on read-only mode, require an administrator account, or use an individual URL such as /api/mcp/assist for Device control only."
+   },
+   {
+    "question": "Does Claude need internet access to my instance?",
+    "answer": "Yes. Claude connects from the cloud, also in Claude Desktop, so your instance must be accessible from the internet, for example through Home Assistant Cloud."
+   }
+  ]
+ },
+ {
+  "slug": "blender",
+  "name": "Blender",
+  "publisher": "Siddharth Ahuja (community)",
+  "official": false,
+  "category": "design",
+  "summary": "Lets an AI assistant drive a live Blender session to create and modify 3D objects and materials, run Python, inspect the scene and import assets.",
+  "description": [
+   "MCP for Blender, formerly blender-mcp, is a third-party integration that connects AI assistants to Blender. It is not made by the Blender project. It has two parts: a Blender add-on that opens a socket server inside Blender, and a Python MCP server that talks to that add-on.",
+   "The assistant writes Blender Python for modeling, layout, materials, animation and rigging, and uses twelve tools for what Python cannot do alone: running code in the live session, viewing the result from viewport or camera angles, summarizing the scene, importing Poly Haven, Sketchfab and Poly Pizza assets, and generating 3D models, images and video through services such as Meshy, Tripo, Hyper3D Rodin and Hunyuan3D.",
+   "The server is installed with uvx mcp-for-blender. Because execute_blender_code can run arbitrary Python, the README advises saving work first and offers a safe mode that validates scripts before they run."
+  ],
+  "repo": "https://github.com/ahujasid/mcp-for-blender",
+  "docs": "https://mcp-for-blender.com/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add blender uvx mcp-for-blender",
+   "json": {
+    "mcpServers": {
+     "blender": {
+      "command": "uvx",
+      "args": [
+       "mcp-for-blender"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "execute_blender_code",
+    "description": "Run Python in the live Blender session"
+   },
+   {
+    "name": "look",
+    "description": "View the result from the viewport, camera or multiple angles, or show a render"
+   },
+   {
+    "name": "get_scene_info",
+    "description": "Get a compact summary of objects in the scene"
+   },
+   {
+    "name": "generate_3d",
+    "description": "Generate and import a 3D model with Tripo, Hunyuan3D, Hyper3D Rodin or Meshy"
+   },
+   {
+    "name": "generate_image",
+    "description": "Generate an image with Nano Banana"
+   },
+   {
+    "name": "generate_video",
+    "description": "Turn the camera animation into a video with MiniMax H3"
+   },
+   {
+    "name": "search_assets",
+    "description": "Search Poly Haven, Sketchfab and Poly Pizza assets"
+   },
+   {
+    "name": "import_asset",
+    "description": "Import a found asset into the scene"
+   },
+   {
+    "name": "get_addon_status",
+    "description": "Report Blender and add-on versions and enabled generators"
+   }
+  ],
+  "requirements": [
+   "Blender 3.0+",
+   "Python 3.10+",
+   "uv / uvx",
+   "MCP for Blender add-on installed in Blender"
+  ],
+  "license": "GPL-3.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is this an official Blender server?",
+    "answer": "No. The README states it is a third-party integration not made by Blender; the official repository is ahujasid/mcp-for-blender."
+   },
+   {
+    "question": "Do old blender-mcp setups still work?",
+    "answer": "Yes. The PyPI package is now mcp-for-blender, but the README says uvx blender-mcp still runs the server and no config change is required."
+   },
+   {
+    "question": "Is running AI-written code safe?",
+    "answer": "execute_blender_code can run arbitrary Python. Save your work first, and set BLENDER_MCP_SAFE_MODE=1 to validate scripts and block risky operations."
+   }
+  ]
+ },
+ {
+  "slug": "unity",
+  "name": "Unity",
+  "publisher": "Coplay (community)",
+  "official": false,
+  "category": "developer-tools",
+  "summary": "Lets an AI assistant control the Unity Editor to manage scenes, GameObjects, assets and C# scripts, run tests, read the console and trigger builds.",
+  "description": [
+   "MCP for Unity is a community project, maintained by Coplay and not by Unity Technologies, that bridges MCP clients such as Claude, Codex, Cursor and VS Code with the Unity Editor. Through it an assistant can create scenes and GameObjects, edit C# scripts, manage assets, materials and prefabs, run tests, profile and build.",
+   "It consists of a Unity package, installed from a git URL or OpenUPM, and a Python server. The server uses HTTP by default at http://localhost:8080/mcp, which lets several clients share one Editor, or stdio, which Claude Desktop always uses. A configurator in Window > MCP for Unity writes client configs automatically.",
+   "The project lists 48 focused tool entry points, optional tool groups for areas like VFX, animation and UI, multi-instance routing and a remote-hosted mode with authentication. It is free and MIT-licensed."
+  ],
+  "repo": "https://github.com/CoplayDev/unity-mcp",
+  "docs": "https://coplaydev.github.io/unity-mcp/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None for local use",
+  "install": {
+   "claudeCode": "claude mcp add --transport http unityMCP http://localhost:8080/mcp",
+   "json": {
+    "mcpServers": {
+     "unityMCP": {
+      "command": "uvx",
+      "args": [
+       "--from",
+       "mcpforunityserver",
+       "mcp-for-unity",
+       "--transport",
+       "stdio"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "manage_scene",
+    "description": "Manage scenes"
+   },
+   {
+    "name": "manage_gameobject",
+    "description": "Create and modify GameObjects"
+   },
+   {
+    "name": "find_gameobjects",
+    "description": "Find GameObjects in the scene"
+   },
+   {
+    "name": "manage_components",
+    "description": "Manage components"
+   },
+   {
+    "name": "manage_script",
+    "description": "Create and edit C# scripts"
+   },
+   {
+    "name": "manage_asset",
+    "description": "Manage project assets"
+   },
+   {
+    "name": "manage_prefabs",
+    "description": "Manage prefabs"
+   },
+   {
+    "name": "manage_material",
+    "description": "Manage materials"
+   },
+   {
+    "name": "read_console",
+    "description": "Read the Unity console"
+   },
+   {
+    "name": "run_tests",
+    "description": "Run Unity tests"
+   },
+   {
+    "name": "manage_build",
+    "description": "Manage builds"
+   },
+   {
+    "name": "execute_menu_item",
+    "description": "Execute an Editor menu item"
+   }
+  ],
+  "requirements": [
+   "Unity 2021.3 LTS to 6.x",
+   "Python 3.10+",
+   "uv"
+  ],
+  "license": "MIT",
+  "appSlug": "unity",
+  "faq": [
+   {
+    "question": "Is this made by Unity?",
+    "answer": "No. MCP for Unity is an open-source community project maintained by Coplay, sponsored by Aura."
+   },
+   {
+    "question": "Which transport should I use?",
+    "answer": "HTTP is the default and lets multiple clients share one Unity Editor. Stdio is simplest and is always used for Claude Desktop."
+   },
+   {
+    "question": "How do I install it?",
+    "answer": "Add the package in Unity's Package Manager from https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main, then use Window > MCP for Unity > Configure All Detected Clients."
+   }
+  ]
+ },
+ {
+  "slug": "power-bi",
+  "name": "Power BI",
+  "publisher": "Microsoft",
+  "official": true,
+  "category": "data-analytics",
+  "summary": "Lets an AI agent build and modify Power BI semantic models, including tables, columns, DAX measures, relationships and security roles, and run DAX queries.",
+  "description": [
+   "The Power BI Authoring MCP Server, published by Microsoft as powerbi-modeling-mcp, connects AI agents to Power BI semantic models. Agents can create and change tables, columns, measures, relationships, partitions, calculation groups, perspectives, translations and row-level security roles in Power BI Desktop and Fabric semantic models.",
+   "It supports bulk operations with transactions, working with TMDL and Power BI Project files, and executing and validating DAX queries. It only performs modeling operations and cannot edit report pages or diagram layouts. Microsoft advises backing up models first and notes that model data or metadata may appear in LLM responses.",
+   "The local server runs through npx or a downloaded binary, does not support macOS, and requires accepting a EULA before tools work. For semantic models in a Fabric workspace, Microsoft recommends its remote hosted Power BI Authoring MCP server instead."
+  ],
+  "repo": "https://github.com/microsoft/powerbi-modeling-mcp",
+  "docs": "https://learn.microsoft.com/power-bi/developer/mcp/power-bi-authoring-mcp",
+  "remoteUrl": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Microsoft account sign-in to Power BI Desktop or Fabric",
+  "install": {
+   "claudeCode": "claude mcp add powerbi-authoring-local -- npx -y @microsoft/powerbi-modeling-mcp@latest --start",
+   "json": {
+    "mcpServers": {
+     "powerbi-authoring-local": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@microsoft/powerbi-modeling-mcp@latest",
+       "--start"
+      ]
+     }
+    }
+   },
+   "remote": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring"
+  },
+  "tools": [
+   {
+    "name": "connection_operations",
+    "description": "Connect to Power BI Desktop or Fabric workspaces"
+   },
+   {
+    "name": "database_operations",
+    "description": "Manage semantic models, import or export TMDL and deploy to Fabric"
+   },
+   {
+    "name": "transaction_operations",
+    "description": "Begin, commit or roll back transactions"
+   },
+   {
+    "name": "model_operations",
+    "description": "Get, update, refresh or rename the model"
+   },
+   {
+    "name": "table_operations",
+    "description": "Create, update, delete and refresh tables"
+   },
+   {
+    "name": "column_operations",
+    "description": "Manage table columns"
+   },
+   {
+    "name": "measure_operations",
+    "description": "Manage DAX measures"
+   },
+   {
+    "name": "relationship_operations",
+    "description": "Create, update and activate relationships"
+   },
+   {
+    "name": "dax_query_operations",
+    "description": "Execute and validate DAX queries"
+   },
+   {
+    "name": "security_role_operations",
+    "description": "Configure security roles and row-level security"
+   },
+   {
+    "name": "calculation_group_operations",
+    "description": "Manage calculation groups and items"
+   },
+   {
+    "name": "object_translation_operations",
+    "description": "Translate model objects across cultures"
+   }
+  ],
+  "requirements": [
+   "Windows (local server does not support macOS)",
+   "Node.js for npx installation",
+   "Power BI Desktop or a Fabric workspace",
+   "Accepting the server EULA"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is this an official Microsoft server?",
+    "answer": "Yes. It is published by Microsoft on GitHub and npm as @microsoft/powerbi-modeling-mcp."
+   },
+   {
+    "question": "Does it work on macOS?",
+    "answer": "The local server does not support macOS. Microsoft directs Mac users to the remote hosted Power BI Authoring MCP server."
+   },
+   {
+    "question": "Can it edit reports?",
+    "answer": "No. It only performs semantic modeling operations and cannot change report pages or diagram layouts."
+   }
+  ]
+ },
+ {
+  "slug": "postman",
+  "name": "Postman",
+  "publisher": "Postman",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Connects an AI assistant to Postman workspaces, collections, specs and environments to manage APIs, run collections and generate client code.",
+  "description": [
+   "The Postman MCP Server connects AI agents and coding assistants, including Claude Code, Cursor, VS Code Copilot and Gemini CLI, to Postman workspaces, collections, specifications and environments. Postman documents use cases such as API testing with collections, keeping code in sync with collections and specs, managing workspaces and environment variables, creating specs from code and generating client code.",
+   "Tools come in four configurations: Minimal (the default, essential operations), Code (client code generation from API definitions), Full (100+ Postman API tools, including Enterprise features) and Learn (searching Postman docs).",
+   "The remote server at https://mcp.postman.com supports OAuth; append /minimal, /code or /mcp for each mode. The local server runs with npx @postman/postman-mcp-server and needs POSTMAN_API_KEY. An EU remote server is available with API key authentication only."
+  ],
+  "repo": "https://github.com/postmanlabs/postman-mcp-server",
+  "docs": "https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/overview",
+  "remoteUrl": "https://mcp.postman.com/minimal",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "OAuth (remote) or Postman API key",
+  "install": {
+   "claudeCode": "claude mcp add --transport http postman https://mcp.postman.com/minimal",
+   "json": {
+    "mcpServers": {
+     "postman": {
+      "command": "npx",
+      "args": [
+       "@postman/postman-mcp-server"
+      ],
+      "env": {
+       "POSTMAN_API_KEY": "<your-api-key>"
+      }
+     }
+    }
+   },
+   "remote": "https://mcp.postman.com/minimal"
+  },
+  "tools": [
+   {
+    "name": "getWorkspaces",
+    "description": "List workspaces"
+   },
+   {
+    "name": "getWorkspace",
+    "description": "Get a workspace"
+   },
+   {
+    "name": "createCollection",
+    "description": "Create a collection"
+   },
+   {
+    "name": "getCollection",
+    "description": "Get a collection"
+   },
+   {
+    "name": "createCollectionRequest",
+    "description": "Add a request to a collection"
+   },
+   {
+    "name": "updateCollectionRequest",
+    "description": "Update a collection request"
+   },
+   {
+    "name": "runCollection",
+    "description": "Run a collection"
+   },
+   {
+    "name": "getEnvironments",
+    "description": "List environments"
+   },
+   {
+    "name": "putEnvironment",
+    "description": "Replace an environment"
+   },
+   {
+    "name": "createSpec",
+    "description": "Create an API specification"
+   },
+   {
+    "name": "generateCollection",
+    "description": "Generate a collection from a spec"
+   },
+   {
+    "name": "syncCollectionWithSpec",
+    "description": "Sync a collection with a spec"
+   },
+   {
+    "name": "searchPostmanElements",
+    "description": "Search Postman elements"
+   }
+  ],
+  "requirements": [
+   "Postman account",
+   "Node.js for the local server",
+   "Postman API key for local or EU use"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": "postman",
+  "faq": [
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. The remote server at https://mcp.postman.com supports OAuth, with /minimal, /code and /mcp paths for the Minimal, Code and Full tool sets."
+   },
+   {
+    "question": "When should I use the local server?",
+    "answer": "Use it to test local APIs, since the remote server has no network access to your workstation. It runs with npx @postman/postman-mcp-server and a POSTMAN_API_KEY."
+   },
+   {
+    "question": "Is EU data residency supported?",
+    "answer": "Yes. EU remote endpoints are at mcp.eu.postman.com and support API key authentication only; the local package accepts --region eu."
+   }
+  ]
+ },
+ {
+  "slug": "dbt",
+  "name": "dbt",
+  "publisher": "dbt Labs",
+  "official": true,
+  "category": "data-analytics",
+  "summary": "Gives an AI assistant dbt project context: run dbt CLI commands, explore lineage and models, query Semantic Layer metrics and manage dbt platform jobs.",
+  "description": [
+   "The dbt MCP server from dbt Labs gives AI agents context about projects in dbt Core, dbt Fusion and the dbt platform. Tools are grouped into SQL execution and text-to-SQL, Semantic Layer metric queries, Discovery API metadata and lineage, dbt CLI commands, Admin API job management, code generation and Fusion-based column-level lineage.",
+   "The self-hosted server runs with uvx dbt-mcp and works with local dbt projects with or without a dbt platform account; it supports CLI commands such as build, run, test and compile, which can modify models and warehouse objects. A remote server hosted on the dbt platform needs no installation but does not support local development or CLI commands.",
+   "The remote server is available on all dbt platform plans, though which tools work depends on the APIs included in your plan. The project is open source under the Apache-2.0 license."
+  ],
+  "repo": "https://github.com/dbt-labs/dbt-mcp",
+  "docs": "https://docs.getdbt.com/docs/dbt-ai/about-mcp",
+  "remoteUrl": "https://<your-dbt-host>/api/ai/v1/mcp/",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None locally; OAuth or dbt platform token for platform features",
+  "install": {
+   "claudeCode": "claude mcp add dbt -e DBT_PROJECT_DIR=/path/to/your/dbt/project -e DBT_PATH=/path/to/your/dbt/executable -- uvx dbt-mcp",
+   "json": {
+    "mcpServers": {
+     "dbt": {
+      "command": "uvx",
+      "args": [
+       "dbt-mcp"
+      ],
+      "env": {
+       "DBT_PROJECT_DIR": "/path/to/your/dbt/project",
+       "DBT_PATH": "/path/to/your/dbt/executable"
+      }
+     }
+    }
+   },
+   "remote": "https://<your-dbt-host>/api/ai/v1/mcp/"
+  },
+  "tools": [
+   {
+    "name": "build",
+    "description": "Execute models, tests, snapshots and seeds in DAG order"
+   },
+   {
+    "name": "run",
+    "description": "Materialize models in the database"
+   },
+   {
+    "name": "test",
+    "description": "Run data tests"
+   },
+   {
+    "name": "compile",
+    "description": "Generate executable SQL from models"
+   },
+   {
+    "name": "list",
+    "description": "List project resources with selectors"
+   },
+   {
+    "name": "get_lineage",
+    "description": "Get a bounded lineage graph"
+   },
+   {
+    "name": "get_node_details",
+    "description": "Get details for any dbt resource"
+   },
+   {
+    "name": "get_model_health",
+    "description": "Get run status, test results and source freshness"
+   },
+   {
+    "name": "list_metrics",
+    "description": "List Semantic Layer metrics"
+   },
+   {
+    "name": "query_metrics",
+    "description": "Query metrics with filtering and grouping"
+   },
+   {
+    "name": "text_to_sql",
+    "description": "Generate SQL from natural language"
+   },
+   {
+    "name": "trigger_job_run",
+    "description": "Trigger a dbt platform job run"
+   }
+  ],
+  "requirements": [
+   "uv / uvx for the self-hosted server",
+   "dbt project (dbt Core or Fusion)",
+   "dbt platform account for Semantic Layer, Discovery and Admin tools"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Do I need a dbt platform account?",
+    "answer": "No for the self-hosted server, which can work with local dbt projects alone. Semantic Layer, Discovery, Admin API and remote server features need a dbt platform account."
+   },
+   {
+    "question": "What is the difference between local and remote?",
+    "answer": "The self-hosted server runs with uvx dbt-mcp and supports CLI commands and local development. The remote server needs no install but only supports data consumption use cases."
+   },
+   {
+    "question": "Is the remote server available on every plan?",
+    "answer": "Yes, but the tools you can use depend on which dbt APIs your plan includes."
+   }
+  ]
+ },
+ {
+  "slug": "filesystem",
+  "name": "Filesystem",
+  "publisher": "Model Context Protocol",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Lets an AI assistant read, write, edit, move, search and list files and directories, limited to the folders you explicitly allow on your machine.",
+  "description": [
+   "Filesystem is a reference MCP server from the Model Context Protocol project, published on npm as @modelcontextprotocol/server-filesystem. It gives an AI assistant file operations on the local machine: reading and writing files, creating, listing and deleting directories, moving files, searching, and reading file metadata.",
+   "Access is confined to directories you pass as command-line arguments, which the README recommends over the deprecated MCP Roots method. A read-only mode is available, and individual directories can also be marked read-only. Tools carry MCP annotation hints so clients can tell read-only operations from destructive ones.",
+   "The server runs over stdio by default and can also be started with a streamable HTTP transport. It can be launched with npx or as a Docker container, and the README includes configuration for Claude Desktop and VS Code."
+  ],
+  "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "docs": "https://modelcontextprotocol.io/examples",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /path/to/allowed/dir",
+   "json": {
+    "mcpServers": {
+     "filesystem": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@modelcontextprotocol/server-filesystem",
+       "/path/to/allowed/dir"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "read_text_file",
+    "description": "Read the contents of a file as text"
+   },
+   {
+    "name": "read_media_file",
+    "description": "Read an image or audio file"
+   },
+   {
+    "name": "read_multiple_files",
+    "description": "Read several files at once"
+   },
+   {
+    "name": "write_file",
+    "description": "Create or overwrite a file"
+   },
+   {
+    "name": "edit_file",
+    "description": "Make selective edits to a file"
+   },
+   {
+    "name": "create_directory",
+    "description": "Create a directory"
+   },
+   {
+    "name": "list_directory",
+    "description": "List the contents of a directory"
+   },
+   {
+    "name": "move_file",
+    "description": "Move or rename a file or directory"
+   },
+   {
+    "name": "search_files",
+    "description": "Search for files matching a pattern"
+   },
+   {
+    "name": "directory_tree",
+    "description": "Return a recursive tree of a directory"
+   },
+   {
+    "name": "get_file_info",
+    "description": "Get metadata for a file or directory"
+   },
+   {
+    "name": "list_allowed_directories",
+    "description": "List the directories the server may access"
+   }
+  ],
+  "requirements": [
+   "Node.js 24 or later (npx or source)"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Can the Filesystem MCP server access my whole disk?",
+    "answer": "No. It only works inside the directories you pass as arguments when starting it, and those can be made read-only."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "It runs over stdio by default and can be started with a streamable HTTP transport using the --transport streamable-http flag."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "Tools include read_text_file, write_file, edit_file, create_directory, list_directory, move_file, search_files, directory_tree and get_file_info."
+   }
+  ]
+ },
+ {
+  "slug": "fetch",
+  "name": "Fetch",
+  "publisher": "Model Context Protocol",
+  "official": true,
+  "category": "search-web",
+  "summary": "Lets an AI assistant fetch a web page by URL and read its content converted from HTML to markdown, with chunked reading for long pages.",
+  "description": [
+   "Fetch is a reference MCP server from the Model Context Protocol project that retrieves web content. Its single fetch tool downloads a URL and converts HTML to markdown so a model can read it, with options for maximum length, a start index for reading long pages in chunks, raw output and a per-call timeout.",
+   "The server is written in Python and is installed with uv (uvx mcp-server-fetch), pip or Docker. Configuration options cover robots.txt handling, private addresses, allowed hosts, the user agent, timeouts, proxies and HTML extraction. The README warns that the server can reach local and internal IP addresses and should be used with care.",
+   "It runs over stdio by default and can also be started with a streamable HTTP transport."
+  ],
+  "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+  "docs": "https://modelcontextprotocol.io/examples",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add fetch -- uvx mcp-server-fetch",
+   "json": {
+    "mcpServers": {
+     "fetch": {
+      "command": "uvx",
+      "args": [
+       "mcp-server-fetch"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "fetch",
+    "description": "Fetch a URL and return its contents as markdown"
+   }
+  ],
+  "requirements": [
+   "uv (uvx) or Python with pip"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "What does the Fetch MCP server do?",
+    "answer": "It fetches a web page by URL and returns the content converted from HTML to markdown, optionally in chunks."
+   },
+   {
+    "question": "Is it safe to run?",
+    "answer": "The README cautions that it can access local and internal IP addresses, and provides settings for private addresses and allowed hosts."
+   },
+   {
+    "question": "How is it installed?",
+    "answer": "The recommended way is uvx mcp-server-fetch; pip and Docker are also documented."
+   }
+  ]
+ },
+ {
+  "slug": "memory",
+  "name": "Memory",
+  "publisher": "Model Context Protocol",
+  "official": true,
+  "category": "ai-memory",
+  "summary": "Gives an AI assistant persistent memory as a local knowledge graph of entities, relations and observations it can create, search and update.",
+  "description": [
+   "Memory is a reference MCP server from the Model Context Protocol project that implements persistent memory as a local knowledge graph. It lets an assistant remember information about the user across chats.",
+   "The graph is built from entities (named nodes with a type), relations (directed links between entities) and observations (facts attached to entities). Tools create and delete each of these, read the whole graph, search nodes and open specific nodes by name. Data is stored in a JSONL file whose location is set with the MEMORY_FILE_PATH environment variable.",
+   "The server is published on npm as @modelcontextprotocol/server-memory and can also run in Docker. It uses stdio by default and supports a streamable HTTP transport. The README includes an example system prompt for using memory in chats."
+  ],
+  "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "docs": "https://modelcontextprotocol.io/examples",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add memory -- npx -y @modelcontextprotocol/server-memory",
+   "json": {
+    "mcpServers": {
+     "memory": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+       "MEMORY_FILE_PATH": "/path/to/memory.jsonl"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "create_entities",
+    "description": "Create entities in the knowledge graph"
+   },
+   {
+    "name": "create_relations",
+    "description": "Create relations between entities"
+   },
+   {
+    "name": "add_observations",
+    "description": "Add observations to entities"
+   },
+   {
+    "name": "delete_entities",
+    "description": "Delete entities and their relations"
+   },
+   {
+    "name": "delete_observations",
+    "description": "Delete observations from entities"
+   },
+   {
+    "name": "delete_relations",
+    "description": "Delete relations"
+   },
+   {
+    "name": "read_graph",
+    "description": "Read the entire knowledge graph"
+   },
+   {
+    "name": "search_nodes",
+    "description": "Search nodes by query"
+   },
+   {
+    "name": "open_nodes",
+    "description": "Retrieve specific nodes by name"
+   }
+  ],
+  "requirements": [
+   "Node.js 24 or later (npx or source)"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Where does the Memory MCP server store data?",
+    "answer": "In a local JSONL file, memory.jsonl by default, configurable with the MEMORY_FILE_PATH environment variable."
+   },
+   {
+    "question": "Does it need an account or API key?",
+    "answer": "No. It runs locally and stores the knowledge graph on your machine."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "create_entities, create_relations, add_observations, the matching delete tools, read_graph, search_nodes and open_nodes."
+   }
+  ]
+ },
+ {
+  "slug": "sequential-thinking",
+  "name": "Sequential Thinking",
+  "publisher": "Model Context Protocol",
+  "official": true,
+  "category": "productivity",
+  "summary": "Gives an AI assistant a structured thinking tool to break problems into steps, revise earlier thoughts and branch into alternative lines of reasoning.",
+  "description": [
+   "Sequential Thinking is a reference MCP server from the Model Context Protocol project that provides a tool for dynamic and reflective problem-solving through a structured thinking process.",
+   "Its single tool, sequentialthinking, lets a model work through a problem one thought at a time. It can break a problem into manageable steps, revise and refine earlier thoughts, branch into alternative paths of reasoning and adjust the total number of thoughts as understanding changes.",
+   "The server is published on npm as @modelcontextprotocol/server-sequential-thinking and can also run in Docker. It uses stdio by default and supports a streamable HTTP transport. The README documents setup for Claude Desktop, VS Code and Codex CLI."
+  ],
+  "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+  "docs": "https://modelcontextprotocol.io/examples",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking",
+   "json": {
+    "mcpServers": {
+     "sequential-thinking": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@modelcontextprotocol/server-sequential-thinking"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "sequentialthinking",
+    "description": "Record a step-by-step thought that can revise or branch from earlier thoughts"
+   }
+  ],
+  "requirements": [
+   "Node.js 24 or later (npx or source)"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "What is the Sequential Thinking MCP server for?",
+    "answer": "It gives a model a tool for working through complex problems step by step, with revisions and branches."
+   },
+   {
+    "question": "How many tools does it have?",
+    "answer": "One, named sequentialthinking."
+   },
+   {
+    "question": "Does it need an API key?",
+    "answer": "No. It runs locally through npx or Docker with no credentials."
+   }
+  ]
+ },
+ {
+  "slug": "git",
+  "name": "Git",
+  "publisher": "Model Context Protocol",
+  "official": true,
+  "category": "developer-tools",
+  "summary": "Lets an AI assistant read and change local Git repositories: check status, view diffs and logs, stage, commit, create branches and switch between them.",
+  "description": [
+   "Git (mcp-server-git) is a reference MCP server from the Model Context Protocol project for Git repository interaction and automation. It provides tools to read, search and manipulate Git repositories through a language model.",
+   "Tools cover status, staged and unstaged diffs, diffs against other refs, commits, staging, resetting, logs, creating and checking out branches, merging, showing commits, listing branches and inspecting remotes. The README describes how commit identity is set and how a repository's own configured programs are handled.",
+   "The server is written in Python and is installed with uv (uvx mcp-server-git), pip or Docker, usually pointed at a repository with the --repository flag. It runs over stdio by default and can also be started with a streamable HTTP transport."
+  ],
+  "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+  "docs": "https://modelcontextprotocol.io/examples",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add git -- uvx mcp-server-git --repository /path/to/git/repo",
+   "json": {
+    "mcpServers": {
+     "git": {
+      "command": "uvx",
+      "args": [
+       "mcp-server-git",
+       "--repository",
+       "/path/to/git/repo"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "git_status",
+    "description": "Show the working tree status"
+   },
+   {
+    "name": "git_diff_unstaged",
+    "description": "Show unstaged changes"
+   },
+   {
+    "name": "git_diff_staged",
+    "description": "Show staged changes"
+   },
+   {
+    "name": "git_diff",
+    "description": "Show differences against a branch or commit"
+   },
+   {
+    "name": "git_commit",
+    "description": "Record changes to the repository"
+   },
+   {
+    "name": "git_add",
+    "description": "Stage file contents"
+   },
+   {
+    "name": "git_reset",
+    "description": "Unstage all staged changes"
+   },
+   {
+    "name": "git_log",
+    "description": "Show the commit log"
+   },
+   {
+    "name": "git_create_branch",
+    "description": "Create a new branch"
+   },
+   {
+    "name": "git_checkout",
+    "description": "Switch branches"
+   },
+   {
+    "name": "git_merge",
+    "description": "Merge a branch"
+   },
+   {
+    "name": "git_show",
+    "description": "Show the contents of a commit"
+   },
+   {
+    "name": "git_branch",
+    "description": "List branches"
+   }
+  ],
+  "requirements": [
+   "uv (uvx) or Python with pip",
+   "Git"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Does the Git MCP server work with GitHub?",
+    "answer": "It works on local Git repositories; it does not call the GitHub API."
+   },
+   {
+    "question": "How is it installed?",
+    "answer": "With uvx mcp-server-git, pip or Docker, passing the repository path with --repository."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "Tools include git_status, git_diff, git_commit, git_add, git_log, git_create_branch, git_checkout, git_merge and git_show."
+   }
+  ]
+ },
+ {
+  "slug": "time",
+  "name": "Time",
+  "publisher": "Model Context Protocol",
+  "official": true,
+  "category": "productivity",
+  "summary": "Lets an AI assistant get the current time in any IANA timezone and convert times between timezones, with automatic system timezone detection.",
+  "description": [
+   "Time is a reference MCP server from the Model Context Protocol project that provides time and timezone conversion. It lets a model get current time information and convert times using IANA timezone names, with automatic detection of the system timezone.",
+   "It has two tools: get_current_time returns the current time in a given timezone or the server's local one, and convert_time converts a 24-hour time from a source timezone to a target timezone. The local timezone can be overridden with a command-line option.",
+   "The server is written in Python and is installed with uv (uvx mcp-server-time), pip or Docker. It runs over stdio by default and can also be started with a streamable HTTP transport. The README includes setup for Claude Desktop, Zed, VS Code and Zencoder."
+  ],
+  "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+  "docs": "https://modelcontextprotocol.io/examples",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add time -- uvx mcp-server-time",
+   "json": {
+    "mcpServers": {
+     "time": {
+      "command": "uvx",
+      "args": [
+       "mcp-server-time"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "get_current_time",
+    "description": "Get the current time in a specific or the system timezone"
+   },
+   {
+    "name": "convert_time",
+    "description": "Convert a time between two timezones"
+   }
+  ],
+  "requirements": [
+   "uv (uvx) or Python with pip"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "What can the Time MCP server do?",
+    "answer": "It returns the current time in any IANA timezone and converts times between timezones."
+   },
+   {
+    "question": "Does it need an API key?",
+    "answer": "No. It runs locally with no credentials."
+   },
+   {
+    "question": "Can I set the default timezone?",
+    "answer": "Yes. The README documents an option to override the detected local timezone."
+   }
+  ]
+ },
+ {
+  "slug": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "publisher": "Google (Chrome DevTools team)",
+  "official": true,
+  "category": "browser-automation",
+  "summary": "Lets an AI coding agent control and inspect a live Chrome browser: automate pages, read console and network activity, take screenshots and record traces.",
+  "description": [
+   "Chrome DevTools for agents (chrome-devtools-mcp) is maintained by the Chrome DevTools team. It lets a coding agent control and inspect a live Chrome browser through MCP or a bundled CLI, giving it access to Chrome DevTools for automation, debugging and performance analysis.",
+   "It records performance traces and extracts insights, analyzes network requests, reads console messages with source-mapped stack traces, takes screenshots and snapshots, runs Lighthouse audits and automates input through Puppeteer. A --slim flag exposes a reduced tool set for basic browsing. The package also ships agent skills for accessibility, cookies, LCP and memory-leak debugging.",
+   "Google collects usage statistics by default (opt out with --no-usage-statistics), and performance tools may query the CrUX API unless --no-performance-crux is set. It officially supports Google Chrome and Chrome for Testing."
+  ],
+  "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "docs": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md",
+  "remoteUrl": null,
+  "transports": [
+   "stdio"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest",
+   "json": {
+    "mcpServers": {
+     "chrome-devtools": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "chrome-devtools-mcp@latest"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "navigate_page",
+    "description": "Navigate the selected page to a URL"
+   },
+   {
+    "name": "new_page",
+    "description": "Open a new page"
+   },
+   {
+    "name": "click",
+    "description": "Click an element"
+   },
+   {
+    "name": "fill_form",
+    "description": "Fill several form fields at once"
+   },
+   {
+    "name": "take_screenshot",
+    "description": "Take a screenshot of the page"
+   },
+   {
+    "name": "take_snapshot",
+    "description": "Take a text snapshot of the page"
+   },
+   {
+    "name": "evaluate_script",
+    "description": "Run JavaScript in the page"
+   },
+   {
+    "name": "list_console_messages",
+    "description": "List console messages"
+   },
+   {
+    "name": "list_network_requests",
+    "description": "List network requests"
+   },
+   {
+    "name": "performance_start_trace",
+    "description": "Start a performance trace"
+   },
+   {
+    "name": "performance_analyze_insight",
+    "description": "Analyze a performance insight"
+   },
+   {
+    "name": "lighthouse_audit",
+    "description": "Run a Lighthouse audit"
+   },
+   {
+    "name": "emulate",
+    "description": "Emulate device or network conditions"
+   }
+  ],
+  "requirements": [
+   "Node.js LTS",
+   "Chrome current stable or newer",
+   "npm"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is Chrome DevTools MCP free?",
+    "answer": "Yes. It is an open-source npm package under the Apache-2.0 license."
+   },
+   {
+    "question": "Does it collect data?",
+    "answer": "Google collects usage statistics by default; pass --no-usage-statistics to opt out. Performance tools may send trace URLs to the CrUX API unless --no-performance-crux is set."
+   },
+   {
+    "question": "Which browsers are supported?",
+    "answer": "Google Chrome and Chrome for Testing are officially supported; other Chromium browsers may work but are not guaranteed."
+   }
+  ]
+ },
+ {
+  "slug": "brave-search",
+  "name": "Brave Search",
+  "publisher": "Brave",
+  "official": true,
+  "category": "search-web",
+  "summary": "Lets an AI assistant search the web, news, images, videos and local places through the Brave Search API, and get grounded answers and LLM context.",
+  "description": [
+   "The Brave Search MCP server is maintained by Brave and integrates the Brave Search API. It provides web, local business, place, image, video and news search, plus LLM context and grounded answers.",
+   "Tools include brave_web_search, brave_local_search, brave_place_search, brave_image_search, brave_video_search, brave_news_search, brave_llm_context and brave_answers. The older brave_summarizer tool is deprecated in favour of brave_answers. Version 2.x defaults to the stdio transport; HTTP can be enabled with --transport http or the BRAVE_MCP_TRANSPORT variable.",
+   "A Brave Search API key is required, set with BRAVE_API_KEY or read from a file with BRAVE_API_KEY_FILE. The server is published on npm as @brave/brave-search-mcp-server and as the mcp/brave-search Docker image."
+  ],
+  "repo": "https://github.com/brave/brave-search-mcp-server",
+  "docs": "https://brave.com/search/api/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Brave Search API key",
+  "install": {
+   "claudeCode": "claude mcp add brave-search --env BRAVE_API_KEY=<your-api-key> -- npx -y @brave/brave-search-mcp-server --transport stdio",
+   "json": {
+    "mcpServers": {
+     "brave-search": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@brave/brave-search-mcp-server",
+       "--transport",
+       "stdio"
+      ],
+      "env": {
+       "BRAVE_API_KEY": "<your-api-key>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "brave_web_search",
+    "description": "Search the web"
+   },
+   {
+    "name": "brave_local_search",
+    "description": "Search for local businesses"
+   },
+   {
+    "name": "brave_place_search",
+    "description": "Search for places"
+   },
+   {
+    "name": "brave_image_search",
+    "description": "Search for images"
+   },
+   {
+    "name": "brave_video_search",
+    "description": "Search for videos"
+   },
+   {
+    "name": "brave_news_search",
+    "description": "Search for news"
+   },
+   {
+    "name": "brave_llm_context",
+    "description": "Get search context prepared for language models"
+   },
+   {
+    "name": "brave_answers",
+    "description": "Get answers grounded on Brave searches"
+   }
+  ],
+  "requirements": [
+   "Brave Search API key",
+   "Node.js (npx) or Docker"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Do I need an API key for the Brave Search MCP server?",
+    "answer": "Yes. Sign up for a Brave Search API account, choose a plan and generate a key in the developer dashboard."
+   },
+   {
+    "question": "Does it support HTTP?",
+    "answer": "Yes. It defaults to stdio and can use HTTP with --transport http or BRAVE_MCP_TRANSPORT=http."
+   },
+   {
+    "question": "What happened to brave_summarizer?",
+    "answer": "It is deprecated; new integrations should use brave_answers."
+   }
+  ]
+ },
+ {
+  "slug": "firecrawl",
+  "name": "Firecrawl",
+  "publisher": "Firecrawl",
+  "official": true,
+  "category": "search-web",
+  "summary": "Lets an AI assistant search, scrape, map and crawl the live web through Firecrawl and get clean markdown or structured data back from any page.",
+  "description": [
+   "The Firecrawl MCP server is maintained by Firecrawl and brings its web data API to MCP clients. It can search the web, scrape known URLs to markdown, map a site's URLs, crawl many pages, interact with pages that need clicks or typing, run research agents and monitor pages for changes on a schedule.",
+   "Firecrawl hosts the server at https://mcp.firecrawl.dev/v2/mcp. A keyless free tier allows rate-limited scrape, search and parse; other tools need an API key or OAuth. The full profile lists 34 tools by default.",
+   "It can also run locally with npx -y firecrawl-mcp or the ghcr.io/firecrawl/firecrawl-mcp-server Docker image, using FIRECRAWL_API_KEY. Local mode uses stdio by default and supports a streamable HTTP mode."
+  ],
+  "repo": "https://github.com/firecrawl/firecrawl-mcp-server",
+  "docs": "https://docs.firecrawl.dev/mcp-server",
+  "remoteUrl": "https://mcp.firecrawl.dev/v2/mcp",
+  "transports": [
+   "stdio",
+   "http",
+   "sse"
+  ],
+  "auth": "API key or OAuth (keyless free tier for some tools)",
+  "install": {
+   "claudeCode": "claude mcp add firecrawl --env FIRECRAWL_API_KEY=<your-api-key> -- npx -y firecrawl-mcp",
+   "json": {
+    "mcpServers": {
+     "firecrawl": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "firecrawl-mcp"
+      ],
+      "env": {
+       "FIRECRAWL_API_KEY": "<your-api-key>"
+      }
+     }
+    }
+   },
+   "remote": "https://mcp.firecrawl.dev/v2/mcp"
+  },
+  "tools": [
+   {
+    "name": "firecrawl_scrape",
+    "description": "Scrape a URL to markdown or structured data"
+   },
+   {
+    "name": "firecrawl_search",
+    "description": "Search the web and return ranked results"
+   },
+   {
+    "name": "firecrawl_map",
+    "description": "Discover URLs on a site"
+   },
+   {
+    "name": "firecrawl_crawl",
+    "description": "Crawl many pages under a site"
+   },
+   {
+    "name": "firecrawl_check_crawl_status",
+    "description": "Check a crawl job"
+   },
+   {
+    "name": "firecrawl_interact",
+    "description": "Click, type or navigate on a page before reading it"
+   },
+   {
+    "name": "firecrawl_parse",
+    "description": "Parse a document"
+   },
+   {
+    "name": "firecrawl_agent",
+    "description": "Run a Firecrawl research agent"
+   },
+   {
+    "name": "firecrawl_monitor_list",
+    "description": "List page monitors"
+   },
+   {
+    "name": "firecrawl_credit_usage",
+    "description": "Check credit usage"
+   }
+  ],
+  "requirements": [
+   "Firecrawl API key or OAuth for the full tool set",
+   "Node.js (npx) or Docker for local use"
+  ],
+  "license": "MIT",
+  "appSlug": "firecrawl",
+  "faq": [
+   {
+    "question": "Is the Firecrawl MCP server free?",
+    "answer": "The hosted keyless tier allows rate-limited scrape, search and parse without an API key; other tools such as crawl, map and agent need a key."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. Firecrawl hosts it at https://mcp.firecrawl.dev/v2/mcp, with an OAuth variant at /v2/mcp-oauth."
+   },
+   {
+    "question": "Can I self-host it?",
+    "answer": "Yes. Run npx -y firecrawl-mcp or the ghcr.io/firecrawl/firecrawl-mcp-server Docker image with FIRECRAWL_API_KEY."
+   }
+  ]
+ },
+ {
+  "slug": "exa",
+  "name": "Exa",
+  "publisher": "Exa",
+  "official": true,
+  "category": "search-web",
+  "summary": "Lets an AI assistant search the web with Exa and read pages as clean markdown through a hosted MCP endpoint, with optional multi-step research agents.",
+  "description": [
+   "The Exa MCP server is maintained by Exa and connects AI assistants to Exa's web search. It is offered as a hosted endpoint at https://mcp.exa.ai/mcp and is also published on npm as exa-mcp-server.",
+   "Two tools are enabled by default: web_search_exa, which searches the web and returns clean content, and web_fetch_exa, which reads one or more URLs as markdown. Optional tools are enabled with the tools URL parameter: web_search_advanced_exa adds filters for domains, dates, highlights and subpage crawling, and agent_run runs an Exa Agent for multi-step research and structured output.",
+   "The hosted server works anonymously with rate limits. OAuth or an Exa API key raises limits and is required for Exa Agent. The repository is also an agent plugin installable in Claude Code and Codex."
+  ],
+  "repo": "https://github.com/exa-labs/exa-mcp-server",
+  "docs": "https://docs.exa.ai/reference/exa-mcp",
+  "remoteUrl": "https://mcp.exa.ai/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "None for rate-limited use; OAuth or API key for higher limits",
+  "install": {
+   "claudeCode": "claude mcp add --transport http exa https://mcp.exa.ai/mcp",
+   "json": {
+    "mcpServers": {
+     "exa": {
+      "url": "https://mcp.exa.ai/mcp"
+     }
+    }
+   },
+   "remote": "https://mcp.exa.ai/mcp"
+  },
+  "tools": [
+   {
+    "name": "web_search_exa",
+    "description": "Search the web and get clean content"
+   },
+   {
+    "name": "web_fetch_exa",
+    "description": "Read web pages as markdown"
+   },
+   {
+    "name": "web_search_advanced_exa",
+    "description": "Search with filters for domains, dates, highlights and subpages"
+   },
+   {
+    "name": "agent_run",
+    "description": "Run an Exa Agent for multi-step research"
+   }
+  ],
+  "requirements": [],
+  "license": "MIT",
+  "appSlug": "exa",
+  "faq": [
+   {
+    "question": "Do I need an API key for the Exa MCP server?",
+    "answer": "No for basic use; the hosted server works anonymously with rate limits. OAuth or an API key gives higher limits and access to Exa Agent."
+   },
+   {
+    "question": "How do I enable more tools?",
+    "answer": "Append a tools parameter to the URL, for example https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,agent_run."
+   },
+   {
+    "question": "Is there a Claude plugin?",
+    "answer": "Yes. The README documents claude plugin install exa@claude-plugins-official."
+   }
+  ]
+ },
+ {
+  "slug": "tavily",
+  "name": "Tavily",
+  "publisher": "Tavily",
+  "official": true,
+  "category": "search-web",
+  "summary": "Lets an AI assistant run real-time web searches and extract, map and crawl websites through Tavily, via a hosted remote server or a local npx package.",
+  "description": [
+   "The Tavily MCP server is maintained by Tavily and connects AI assistants to its search and extraction APIs. It provides real-time web search, data extraction from web pages, structured mapping of a website and a crawler that explores sites systematically.",
+   "Tavily hosts a remote server at https://mcp.tavily.com/mcp/. You can pass an API key in the URL or in an Authorization header, or use an OAuth flow. Default search parameters can be set with a DEFAULT_PARAMETERS header or environment variable.",
+   "The server can also run locally with npx -y tavily-mcp@latest and the TAVILY_API_KEY environment variable, which requires Node.js 20 or higher. A free Tavily account provides an API key."
+  ],
+  "repo": "https://github.com/tavily-ai/tavily-mcp",
+  "docs": "https://docs.tavily.com/documentation/mcp",
+  "remoteUrl": "https://mcp.tavily.com/mcp/",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Tavily API key or OAuth",
+  "install": {
+   "claudeCode": "claude mcp add --transport http tavily https://mcp.tavily.com/mcp/?tavilyApiKey=<your-api-key>",
+   "json": {
+    "mcpServers": {
+     "tavily-mcp": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "tavily-mcp@latest"
+      ],
+      "env": {
+       "TAVILY_API_KEY": "<your-api-key>"
+      }
+     }
+    }
+   },
+   "remote": "https://mcp.tavily.com/mcp/"
+  },
+  "tools": [
+   {
+    "name": "tavily_search",
+    "description": "Run a real-time web search"
+   },
+   {
+    "name": "tavily_extract",
+    "description": "Extract content from web pages"
+   },
+   {
+    "name": "tavily_map",
+    "description": "Create a structured map of a website"
+   },
+   {
+    "name": "tavily_crawl",
+    "description": "Crawl a website systematically"
+   },
+   {
+    "name": "tavily_research",
+    "description": "Run research on a topic"
+   }
+  ],
+  "requirements": [
+   "Tavily API key",
+   "Node.js 20 or higher for local use"
+  ],
+  "license": "MIT",
+  "appSlug": "tavily",
+  "faq": [
+   {
+    "question": "Is there a free tier?",
+    "answer": "The README says you can sign up for a free Tavily account to get an API key."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. Use https://mcp.tavily.com/mcp/ with an API key or the OAuth flow."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "Search, extract, map and crawl tools, plus a research tool in the current source."
+   }
+  ]
+ },
+ {
+  "slug": "browserbase",
+  "name": "Browserbase",
+  "publisher": "Browserbase",
+  "official": true,
+  "category": "browser-automation",
+  "summary": "Gives an AI assistant a cloud browser on Browserbase to navigate sites, act on pages in natural language and extract structured data, built on Stagehand.",
+  "description": [
+   "The Browserbase MCP server gives MCP clients a cloud browser running on Browserbase infrastructure. Built on Stagehand, it lets agents navigate websites, perform actions described in plain language, find actionable elements and extract structured data.",
+   "Browserbase now offers it as a hosted streamable HTTP endpoint at https://mcp.browserbase.com/mcp. Tool calls require a Browserbase API key passed as the browserbaseApiKey query parameter; optional parameters set the model, keep-alive, proxies and verified browsing. Every tool accepts an optional sessionId to reattach to a session.",
+   "The earlier self-hostable GitHub repository is archived and no longer maintained, so the hosted endpoint and the Browserbase documentation are the current source."
+  ],
+  "repo": null,
+  "docs": "https://docs.browserbase.com/integrations/mcp/introduction",
+  "remoteUrl": "https://mcp.browserbase.com/mcp",
+  "transports": [
+   "http"
+  ],
+  "auth": "Browserbase API key",
+  "install": {
+   "claudeCode": "claude mcp add --transport http browserbase \"https://mcp.browserbase.com/mcp?browserbaseApiKey=<your-api-key>\"",
+   "json": {
+    "mcpServers": {
+     "browserbase": {
+      "type": "http",
+      "url": "https://mcp.browserbase.com/mcp"
+     }
+    }
+   },
+   "remote": "https://mcp.browserbase.com/mcp"
+  },
+  "tools": [
+   {
+    "name": "start",
+    "description": "Create or reuse a Browserbase session"
+   },
+   {
+    "name": "end",
+    "description": "Close the current session"
+   },
+   {
+    "name": "navigate",
+    "description": "Navigate to a URL"
+   },
+   {
+    "name": "act",
+    "description": "Perform an action on the page in natural language"
+   },
+   {
+    "name": "observe",
+    "description": "Find actionable elements on the page"
+   },
+   {
+    "name": "extract",
+    "description": "Extract data from the page"
+   }
+  ],
+  "requirements": [
+   "Browserbase API key"
+  ],
+  "license": null,
+  "appSlug": "browserbase",
+  "faq": [
+   {
+    "question": "Can I self-host the Browserbase MCP server?",
+    "answer": "The self-hostable repository is archived and no longer maintained; Browserbase recommends the hosted endpoint."
+   },
+   {
+    "question": "What do I need to connect?",
+    "answer": "A Browserbase API key, passed as the browserbaseApiKey query parameter on https://mcp.browserbase.com/mcp."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "start, end, navigate, act, observe and extract."
+   }
+  ]
+ },
+ {
+  "slug": "shopify",
+  "name": "Shopify Dev",
+  "publisher": "Shopify",
+  "official": true,
+  "category": "payments-commerce",
+  "summary": "Lets an AI coding agent search Shopify developer docs and API schemas and validate GraphQL, Liquid, theme and UI extension code for Shopify apps.",
+  "description": [
+   "Shopify Dev MCP (@shopify/dev-mcp) is Shopify's MCP server for building on the Shopify platform. It lets AI agents search Shopify documentation and API schemas, validate GraphQL operations, Liquid and theme files and UI extension code, and resolve supported API versions.",
+   "It runs locally over stdio without authentication and requires Node.js 18 or later. Setting LIQUID_VALIDATION_MODE to partial validates individual code blocks instead of whole theme directories. It is part of the Shopify AI Toolkit, which Shopify recommends installing as a plugin where the client supports it.",
+   "Published builds send usage events to Shopify, which can include tool inputs and results. You can opt out with an opt-out file or by setting OPT_OUT_INSTRUMENTATION=true or DO_NOT_TRACK=1."
+  ],
+  "repo": null,
+  "docs": "https://shopify.dev/docs/apps/build/ai-toolkit",
+  "remoteUrl": null,
+  "transports": [
+   "stdio"
+  ],
+  "auth": "None",
+  "install": {
+   "claudeCode": "claude mcp add shopify-dev-mcp -- npx -y @shopify/dev-mcp@latest",
+   "json": {
+    "mcpServers": {
+     "shopify-dev-mcp": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@shopify/dev-mcp@latest"
+      ]
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "learn_shopify_api",
+    "description": "Load guidance for a Shopify API surface"
+   },
+   {
+    "name": "search_docs_chunks",
+    "description": "Search Shopify developer documentation"
+   },
+   {
+    "name": "validate_graphql_codeblocks",
+    "description": "Validate GraphQL operations against Shopify schemas"
+   },
+   {
+    "name": "validate_component_codeblocks",
+    "description": "Validate UI extension component code"
+   },
+   {
+    "name": "validate_theme",
+    "description": "Validate an entire theme directory"
+   }
+  ],
+  "requirements": [
+   "Node.js 18 or later"
+  ],
+  "license": "ISC",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Does the Shopify Dev MCP server access my store?",
+    "answer": "No. It searches documentation and schemas and validates code locally, without authentication."
+   },
+   {
+    "question": "Does it collect telemetry?",
+    "answer": "Published builds send usage events to Shopify; opt out with an opt-out file, OPT_OUT_INSTRUMENTATION=true or DO_NOT_TRACK=1."
+   },
+   {
+    "question": "How do I install it?",
+    "answer": "Run npx -y @shopify/dev-mcp@latest from your MCP client, or install the Shopify AI Toolkit plugin."
+   }
+  ]
+ },
+ {
+  "slug": "paypal",
+  "name": "PayPal",
+  "publisher": "PayPal",
+  "official": true,
+  "category": "payments-commerce",
+  "summary": "Lets an AI assistant manage PayPal invoices, orders, refunds, disputes, subscriptions, products and transactions through local or hosted MCP servers.",
+  "description": [
+   "PayPal provides an MCP server that lets merchants run business tasks with natural language. It is part of the PayPal Agent Toolkit and covers invoices, orders and payments, refunds, disputes, shipment tracking, the product catalog, subscriptions and transaction reporting.",
+   "The local server runs with npx -y @paypal/mcp --tools=all, using a PayPal access token in PAYPAL_ACCESS_TOKEN and PAYPAL_ENVIRONMENT set to SANDBOX or PRODUCTION. It requires Node.js 18 or later.",
+   "PayPal also hosts remote servers at https://mcp.paypal.com for production and https://mcp.sandbox.paypal.com for testing, with SSE (/sse) and streamable HTTP (/http) endpoints. Remote connections authenticate through a PayPal login and consent flow or with client credentials."
+  ],
+  "repo": "https://github.com/paypal/agent-toolkit",
+  "docs": "https://developer.paypal.com/tools/mcp-server/",
+  "remoteUrl": "https://mcp.paypal.com/http",
+  "transports": [
+   "stdio",
+   "http",
+   "sse"
+  ],
+  "auth": "PayPal access token (local) or PayPal login / client credentials (remote)",
+  "install": {
+   "claudeCode": "claude mcp add paypal --env PAYPAL_ACCESS_TOKEN=<your-access-token> --env PAYPAL_ENVIRONMENT=SANDBOX -- npx -y @paypal/mcp --tools=all",
+   "json": {
+    "mcpServers": {
+     "paypal": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@paypal/mcp",
+       "--tools=all"
+      ],
+      "env": {
+       "PAYPAL_ACCESS_TOKEN": "<your-access-token>",
+       "PAYPAL_ENVIRONMENT": "SANDBOX"
+      }
+     }
+    }
+   },
+   "remote": "https://mcp.paypal.com/http"
+  },
+  "tools": [
+   {
+    "name": "create_invoice",
+    "description": "Create a new invoice"
+   },
+   {
+    "name": "list_invoices",
+    "description": "List invoices"
+   },
+   {
+    "name": "send_invoice",
+    "description": "Send an invoice to recipients"
+   },
+   {
+    "name": "create_order",
+    "description": "Create an order"
+   },
+   {
+    "name": "get_order",
+    "description": "Get order details"
+   },
+   {
+    "name": "create_refund",
+    "description": "Refund a captured payment"
+   },
+   {
+    "name": "list_disputes",
+    "description": "List open disputes"
+   },
+   {
+    "name": "create_shipment_tracking",
+    "description": "Create a shipment tracking record"
+   },
+   {
+    "name": "create_product",
+    "description": "Create a catalog product"
+   },
+   {
+    "name": "create_subscription_plan",
+    "description": "Create a subscription plan"
+   },
+   {
+    "name": "cancel_subscription",
+    "description": "Cancel a subscription"
+   },
+   {
+    "name": "list_transactions",
+    "description": "List transactions"
+   }
+  ],
+  "requirements": [
+   "Node.js 18 or later (local)",
+   "PayPal developer account and access token"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Can I test the PayPal MCP server without real money?",
+    "answer": "Yes. Set PAYPAL_ENVIRONMENT to SANDBOX locally, or use the https://mcp.sandbox.paypal.com remote endpoints."
+   },
+   {
+    "question": "Does it support remote connections?",
+    "answer": "Yes. PayPal hosts SSE and streamable HTTP endpoints at mcp.paypal.com and mcp.sandbox.paypal.com."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "Tools for invoices, orders, refunds, disputes, shipment tracking, products, subscriptions and transaction reporting."
+   }
+  ]
+ },
+ {
+  "slug": "elasticsearch",
+  "name": "Elasticsearch",
+  "publisher": "Elastic",
+  "official": true,
+  "category": "databases",
+  "summary": "Lets an AI assistant list Elasticsearch indices, read mappings and run query DSL or ES|QL searches; deprecated in favour of the Agent Builder MCP endpoint.",
+  "description": [
+   "The Elasticsearch MCP Server from Elastic connects AI agents to Elasticsearch data, letting them query, analyze and retrieve data from indices through natural language without custom APIs. It works with Elasticsearch 8.x and 9.x clusters.",
+   "It provides tools to list indices, get field mappings, run searches with query DSL, execute ES|QL queries and read shard information. It ships as the docker.elastic.co/mcp/elasticsearch container image and supports stdio and streamable HTTP; SSE is deprecated. Connection settings are ES_URL plus either ES_API_KEY or ES_USERNAME and ES_PASSWORD.",
+   "Elastic has deprecated this server and will only ship critical security updates. It is superseded by the Elastic Agent Builder MCP endpoint, available in Elastic 9.2.0+ and Elasticsearch Serverless projects."
+  ],
+  "repo": "https://github.com/elastic/mcp-server-elasticsearch",
+  "docs": "https://www.elastic.co/docs/solutions/search/mcp",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "Elasticsearch API key or username and password",
+  "install": {
+   "claudeCode": "claude mcp add elasticsearch --env ES_URL=<elasticsearch-cluster-url> --env ES_API_KEY=<your-api-key> -- docker run -i --rm -e ES_URL -e ES_API_KEY docker.elastic.co/mcp/elasticsearch stdio",
+   "json": {
+    "mcpServers": {
+     "elasticsearch-mcp-server": {
+      "command": "docker",
+      "args": [
+       "run",
+       "-i",
+       "--rm",
+       "-e",
+       "ES_URL",
+       "-e",
+       "ES_API_KEY",
+       "docker.elastic.co/mcp/elasticsearch",
+       "stdio"
+      ],
+      "env": {
+       "ES_URL": "<elasticsearch-cluster-url>",
+       "ES_API_KEY": "<your-api-key>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "list_indices",
+    "description": "List all available Elasticsearch indices"
+   },
+   {
+    "name": "get_mappings",
+    "description": "Get field mappings for an index"
+   },
+   {
+    "name": "search",
+    "description": "Run an Elasticsearch search using query DSL"
+   },
+   {
+    "name": "esql",
+    "description": "Execute an ES|QL query"
+   },
+   {
+    "name": "get_shards",
+    "description": "Get shard information for indices"
+   }
+  ],
+  "requirements": [
+   "Elasticsearch 8.x or 9.x cluster",
+   "Docker",
+   "Elasticsearch API key or username and password"
+  ],
+  "license": "Apache-2.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Is the Elasticsearch MCP server still maintained?",
+    "answer": "It is deprecated and receives only critical security updates; Elastic recommends the Agent Builder MCP endpoint in Elastic 9.2.0+."
+   },
+   {
+    "question": "Which tools does it expose?",
+    "answer": "list_indices, get_mappings, search, esql and get_shards."
+   },
+   {
+    "question": "How does it authenticate?",
+    "answer": "With ES_URL plus ES_API_KEY, or ES_USERNAME and ES_PASSWORD for basic authentication."
+   }
+  ]
+ },
+ {
+  "slug": "jenkins",
+  "name": "Jenkins",
+  "publisher": "Jenkins project (jenkinsci)",
+  "official": true,
+  "category": "cloud-devops",
+  "summary": "Turns a Jenkins controller into an MCP server so an AI assistant can list jobs, trigger and cancel builds, read and search build logs, and inspect queues.",
+  "description": [
+   "The MCP Server Plugin for Jenkins, maintained under the jenkinsci organization, makes Jenkins act as an MCP server. Once installed it exposes Jenkins jobs and builds as MCP tools and resources with no extra configuration, and other plugins can extend it through the McpServerExtension interface.",
+   "Tools cover job management (get jobs, trigger, cancel and rebuild builds, create sandboxed pipelines), build information (get builds, read paginated logs, search logs by text or regex, replay scripts) and queue and system information.",
+   "Clients connect to endpoints on the Jenkins controller: streamable HTTP at /mcp-server/mcp (recommended), SSE at /mcp-server/sse and a stateless endpoint at /mcp-server/stateless. Authentication uses a Jenkins API token sent as HTTP Basic credentials."
+  ],
+  "repo": "https://github.com/jenkinsci/mcp-server-plugin",
+  "docs": "https://plugins.jenkins.io/mcp-server/",
+  "remoteUrl": null,
+  "transports": [
+   "http",
+   "sse"
+  ],
+  "auth": "Jenkins API token (HTTP Basic)",
+  "install": {
+   "claudeCode": "claude mcp add jenkins http://jenkins-host/mcp-server/mcp --transport http --header \"Authorization: Basic <base64-user-token>\"",
+   "json": {
+    "mcpServers": {
+     "jenkins": {
+      "type": "http",
+      "url": "https://jenkins-host/mcp-server/mcp",
+      "headers": {
+       "Authorization": "Basic <base64-user-token>"
+      }
+     }
+    }
+   },
+   "remote": "https://<your-jenkins-host>/mcp-server/mcp"
+  },
+  "tools": [
+   {
+    "name": "getJob",
+    "description": "Get a Jenkins job by its full path"
+   },
+   {
+    "name": "getJobs",
+    "description": "Get a paginated list of jobs"
+   },
+   {
+    "name": "triggerBuild",
+    "description": "Trigger a build of a job"
+   },
+   {
+    "name": "cancelBuild",
+    "description": "Cancel a running build or queued item"
+   },
+   {
+    "name": "getQueueItem",
+    "description": "Get a queued item by ID"
+   },
+   {
+    "name": "getBuild",
+    "description": "Get a specific or the last build"
+   },
+   {
+    "name": "getBuildLog",
+    "description": "Read build log lines with pagination"
+   },
+   {
+    "name": "searchBuildLog",
+    "description": "Search build logs by text or regex"
+   },
+   {
+    "name": "rebuildBuild",
+    "description": "Re-run a build with the same parameters"
+   },
+   {
+    "name": "createPipeline",
+    "description": "Create a sandboxed pipeline job"
+   },
+   {
+    "name": "getSystemLog",
+    "description": "Read recent Jenkins system log entries"
+   }
+  ],
+  "requirements": [
+   "A Jenkins controller with the MCP Server plugin installed",
+   "Jenkins API token"
+  ],
+  "license": "MIT",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "How do I install the Jenkins MCP server?",
+    "answer": "Install the MCP Server plugin on your Jenkins controller; it sets up its endpoints automatically."
+   },
+   {
+    "question": "Which transport should I use?",
+    "answer": "The README recommends streamable HTTP at /mcp-server/mcp over SSE at /mcp-server/sse."
+   },
+   {
+    "question": "How does authentication work?",
+    "answer": "Generate a Jenkins API token and send it with your username as HTTP Basic credentials."
+   }
+  ]
+ },
+ {
+  "slug": "sonarqube",
+  "name": "SonarQube",
+  "publisher": "SonarSource",
+  "official": true,
+  "category": "security",
+  "summary": "Lets an AI assistant query SonarQube Server or Cloud for issues, quality gates, hotspots, coverage and metrics, and analyze code snippets for problems.",
+  "description": [
+   "The SonarQube MCP Server from SonarSource integrates AI assistants with SonarQube Server or SonarQube Cloud for code quality and security. It can also analyze code snippets directly in the agent context.",
+   "Tools are grouped into toolsets covering code analysis, issues, security hotspots, quality gates, measures and metrics, coverage, duplications, dependency risks, projects, branches and pull requests, rules, sources, system health and webhooks. SONARQUBE_TOOLSETS limits which toolsets load, and SONARQUBE_READ_ONLY disables write operations.",
+   "It is usually run from the sonarsource/sonarqube-mcp container image using SONARQUBE_TOKEN with SONARQUBE_ORG for Cloud or SONARQUBE_URL for Server. It uses stdio by default and supports streamable HTTP or HTTPS with SONARQUBE_TRANSPORT. It is source-available under the SONAR Source-Available License v1.0."
+  ],
+  "repo": "https://github.com/SonarSource/sonarqube-mcp-server",
+  "docs": "https://docs.sonarsource.com/sonarqube-mcp-server/",
+  "remoteUrl": null,
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "SonarQube user token",
+  "install": {
+   "claudeCode": "claude mcp add sonarqube --env SONARQUBE_TOKEN=<your-token> --env SONARQUBE_ORG=<your-org> -- docker run --init --pull=always -i --rm -e SONARQUBE_TOKEN -e SONARQUBE_ORG sonarsource/sonarqube-mcp",
+   "json": {
+    "mcpServers": {
+     "sonarqube": {
+      "command": "docker",
+      "args": [
+       "run",
+       "--init",
+       "--pull=always",
+       "-i",
+       "--rm",
+       "-e",
+       "SONARQUBE_TOKEN",
+       "-e",
+       "SONARQUBE_ORG",
+       "sonarsource/sonarqube-mcp"
+      ],
+      "env": {
+       "SONARQUBE_TOKEN": "<your-token>",
+       "SONARQUBE_ORG": "<your-org>"
+      }
+     }
+    }
+   }
+  },
+  "tools": [
+   {
+    "name": "analyze_code_snippet",
+    "description": "Analyze file content for quality and security issues"
+   },
+   {
+    "name": "search_sonar_issues_in_projects",
+    "description": "Search issues in your projects"
+   },
+   {
+    "name": "change_sonar_issue_status",
+    "description": "Accept, mark false positive or reopen an issue"
+   },
+   {
+    "name": "search_security_hotspots",
+    "description": "Search security hotspots in a project"
+   },
+   {
+    "name": "get_project_quality_gate_status",
+    "description": "Get a project's quality gate status"
+   },
+   {
+    "name": "get_component_measures",
+    "description": "Get measures for a project, directory or file"
+   },
+   {
+    "name": "search_files_by_coverage",
+    "description": "Find files sorted by coverage"
+   },
+   {
+    "name": "search_dependency_risks",
+    "description": "Search dependency risks"
+   },
+   {
+    "name": "search_my_sonarqube_projects",
+    "description": "Find SonarQube projects"
+   },
+   {
+    "name": "show_rule",
+    "description": "Show details of a rule"
+   },
+   {
+    "name": "get_system_health",
+    "description": "Get SonarQube Server health"
+   }
+  ],
+  "requirements": [
+   "Docker or another OCI runtime (or Java to run the JAR)",
+   "SonarQube Server or Cloud user token"
+  ],
+  "license": "SONAR Source-Available License v1.0",
+  "appSlug": null,
+  "faq": [
+   {
+    "question": "Does it work with SonarQube Cloud and SonarQube Server?",
+    "answer": "Yes. Use SONARQUBE_ORG for Cloud or SONARQUBE_URL for a Server instance, along with SONARQUBE_TOKEN."
+   },
+   {
+    "question": "Can I restrict it to read-only?",
+    "answer": "Yes. Set SONARQUBE_READ_ONLY=true to disable write operations, and SONARQUBE_TOOLSETS to choose toolsets."
+   },
+   {
+    "question": "Is it open source?",
+    "answer": "It is source-available under the SONAR Source-Available License v1.0 rather than an OSI open-source license."
+   }
+  ]
+ }
+]

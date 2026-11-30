@@ -22,6 +22,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { outboundUrl } from "@/lib/outbound";
 import { solutionsForCatalogSlug } from "@/lib/solutions";
 import { buttonClass } from "@/components/ui/styles";
+import { mcpForApp } from "@/content/mcp";
 
 export const dynamic = "force-dynamic";
 
@@ -344,6 +345,12 @@ export default async function SoftwarePage({ params }: Props) {
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <Facts app={app} />
+            {[mcpForApp(s.slug)].filter((m) => m !== undefined).map((m) => (
+              <Link key={m.slug} href={`/mcp/${m.slug}`} className="mt-3 block rounded-[10px] border border-border bg-surface p-4 text-sm hover:border-foreground/20">
+                <span className="block font-semibold">{m.name} MCP Server</span>
+                <span className="mt-1 block text-muted">Connect {s.name} to Claude, Cursor or VS Code. Setup and tools →</span>
+              </Link>
+            ))}
           </aside>
         </div>
       </Container>
