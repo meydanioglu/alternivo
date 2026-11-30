@@ -2956,6 +2956,103 @@
   ]
  },
  {
+  "slug": "evonx",
+  "name": "EvonX",
+  "publisher": "EvonX",
+  "official": true,
+  "category": "design",
+  "summary": "Official EvonX MCP server: ask Claude, Cursor or VS Code to build a playable game from a prompt, follow the build, request changes and publish it.",
+  "description": [
+   "The EvonX MCP server lets an AI assistant make games for you. Ask Claude, Cursor, Windsurf, VS Code or any Model Context Protocol client for a game, for example a bubble shooter in a candy world, and the server starts the build on EvonX, follows its progress and hands you a link to play. A first build takes a few minutes.",
+   "Games created through MCP land in your EvonX workspace like any other project, so you can keep editing them in the EvonX console. From the assistant you can also list templates and games, send change requests into a game's chat, read the replies, check your plan and credits, and publish a game to its public address.",
+   "There are two ways to connect. The hosted server at https://mcp.evonx.ai/mcp needs nothing installed: clients such as Claude sign you in to EvonX with OAuth. Alternatively, run the @evonx/mcp package with npx and an API key created under Settings → API keys in EvonX (keys start with evx and are shown once; workspace owners and admins can create them)."
+  ],
+  "repo": null,
+  "docs": "https://evonx.ai/docs/integrations/mcp-server",
+  "remoteUrl": "https://mcp.evonx.ai/mcp",
+  "transports": [
+   "stdio",
+   "http"
+  ],
+  "auth": "OAuth (hosted) or EvonX API key (EVONX_API_KEY)",
+  "install": {
+   "claudeCode": "claude mcp add evonx --env EVONX_API_KEY=evx_your_key -- npx -y @evonx/mcp",
+   "json": {
+    "mcpServers": {
+     "evonx": {
+      "command": "npx",
+      "args": [
+       "-y",
+       "@evonx/mcp"
+      ],
+      "env": {
+       "EVONX_API_KEY": "evx_your_key"
+      }
+     }
+    }
+   },
+   "remote": "https://mcp.evonx.ai/mcp"
+  },
+  "tools": [
+   {
+    "name": "evonx_create_game",
+    "description": "Starts a new game from a prompt, optionally from a template."
+   },
+   {
+    "name": "evonx_get_game_status",
+    "description": "Returns the build state, its checklist, the agent's last reply and the play links."
+   },
+   {
+    "name": "evonx_get_play_url",
+    "description": "Returns the published address when there is one, otherwise the live preview."
+   },
+   {
+    "name": "evonx_list_templates",
+    "description": "Lists the game kinds EvonX ships as tested templates."
+   },
+   {
+    "name": "evonx_list_games",
+    "description": "Lists your games, newest first."
+   },
+   {
+    "name": "evonx_send_message",
+    "description": "Asks for a change to a game, as a message in its chat."
+   },
+   {
+    "name": "evonx_get_messages",
+    "description": "Reads a game's chat."
+   },
+   {
+    "name": "evonx_publish_game",
+    "description": "Publishes a game to its public address."
+   },
+   {
+    "name": "evonx_whoami",
+    "description": "Shows your workspace, plan and credits left."
+   }
+  ],
+  "requirements": [
+   "An EvonX account",
+   "Node.js for the local npx setup"
+  ],
+  "license": null,
+  "appSlug": "evonx",
+  "faq": [
+   {
+    "question": "Do I need an API key for the EvonX MCP server?",
+    "answer": "Not for the hosted server. Add https://mcp.evonx.ai/mcp as a custom connector and sign in to EvonX with OAuth. The local npx setup uses an API key from Settings → API keys."
+   },
+   {
+    "question": "How long does it take to build a game?",
+    "answer": "A first build takes a few minutes. The assistant can check progress with evonx_get_game_status and send you the play link when it is ready."
+   },
+   {
+    "question": "Can I keep editing a game made through MCP?",
+    "answer": "Yes. Games made through the MCP server are saved in your EvonX workspace, so you can ask for more changes from the assistant or continue in the EvonX console."
+   }
+  ]
+ },
+ {
   "slug": "unity",
   "name": "Unity",
   "publisher": "Coplay (community)",
