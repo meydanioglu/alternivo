@@ -7,6 +7,7 @@ import type { ApplicationDetail, ApplicationSummary } from "@/lib/api/types";
 import { formatDate, pricingLabel } from "@/lib/format";
 import { loadOrNotFound } from "@/lib/resolve";
 import { faqJsonLd, pageMetadata, softwareJsonLd } from "@/lib/seo";
+import { isPruned } from "@/lib/pruned";
 import { AppFaq, buildAppFaq } from "@/components/catalog/app-faq";
 import { AppContentSections } from "@/components/catalog/app-content";
 import { ApplicationLogo } from "@/components/catalog/application-logo";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${s.shortDescription} Compare ${s.name} pricing, platforms and license, and explore ${app.alternativesCount} alternatives.`.slice(0, 300),
     path: `/software/${s.slug}`,
     image: app.screenshots[0]?.url ?? null,
-    noindex: app.indexable === false,
+    noindex: app.indexable === false || isPruned(`/software/${s.slug}`),
   });
 }
 
