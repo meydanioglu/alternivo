@@ -415,7 +415,7 @@ export const BEST_GUIDES: Record<string, BestGuide> = {
     ],
   },
 
-  "prompt-to-app-tools": {
+  "ai-app-builders": {
     sections: [
       {
         heading: "How prompt-to-app tools work",
