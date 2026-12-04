@@ -317,4 +317,146 @@ export const BEST_GUIDES: Record<string, BestGuide> = {
       { question: "Can I use AI-generated assets commercially in a Unity game?", answer: "It depends on each tool's terms and your plan. Many generators grant commercial rights on paid plans; read the license before shipping." },
     ],
   },
+
+  "ai-3d-model-generators": {
+    sections: [
+      {
+        heading: "Text-to-3D, image-to-3D and procedural tools",
+        paragraphs: [
+          "Most AI 3D generators start from a text prompt, one or more reference images, or both, and return a textured mesh in a few minutes. Meshy, Tripo and Rodin (Hyper3D) work this way and export common formats such as GLB, FBX, OBJ and USDZ for game engines, 3D printing and AR. Sloyd takes a different route: it generates parametric models from templates you adjust with sliders, which gives cleaner, game-ready topology for props. Kaedim focuses on turning concept art into production assets for studios, and Spline is a browser-based 3D design tool with AI generation built in for web scenes.",
+        ],
+      },
+      {
+        heading: "What to check in the output",
+        paragraphs: [
+          "Topology: generated meshes are often dense and messy. For games, look for quad remeshing, polygon-count controls or a retopology step. Textures: check whether PBR maps (base color, roughness, metallic, normal) are generated, not just a baked color map. Rigging: some tools add an automatic humanoid rig or simple animations, which saves time for characters. Formats and scale: make sure the export opens correctly in Blender, Unity, Unreal or your slicer before you commit to a tool.",
+          "Licensing differs by plan. Many generators allow commercial use only on paid tiers, and free-tier models may be public. Read the terms before using a model in a product.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can AI generate 3D models from a photo?", answer: "Yes. Meshy, Tripo and Rodin can turn one image, or several views of the same object, into a textured 3D model. Several clean views give much better results than one angled photo." },
+      { question: "Are AI-generated 3D models game-ready?", answer: "Sometimes for background props, rarely for hero assets without cleanup. Expect to reduce polygon counts, fix UVs and check textures. Parametric tools such as Sloyd produce cleaner topology by design." },
+      { question: "Which formats do AI 3D generators export?", answer: "Most support GLB/glTF, FBX and OBJ, and many add USDZ for Apple AR and STL for 3D printing." },
+    ],
+  },
+
+  "ai-coding-tools-for-beginners": {
+    sections: [
+      {
+        heading: "How beginners should use AI for coding",
+        paragraphs: [
+          "AI is most useful to a beginner as a patient tutor: ask it to explain what a line does, why an error happened and how to fix it, then make the change yourself. Letting the AI write everything gets a project running quickly, but you learn little and get stuck the first time something breaks.",
+          "A good routine is to write a small piece yourself, ask the assistant to review it, and ask follow-up questions until you understand the answer. Chat assistants such as ChatGPT, Claude and Google AI Studio are good for explanations; editors with built-in AI such as Cursor, Windsurf or VS Code with GitHub Copilot show suggestions right where you type.",
+        ],
+      },
+      {
+        heading: "Choosing a first tool",
+        paragraphs: [
+          "If you do not want to install anything, Replit runs code in the browser and has an AI agent that can set up a project and explain it. If you want to learn real developer workflows, install VS Code with GitHub Copilot, which has a free tier and free access for verified students. Cursor and Windsurf add stronger agent features once you are comfortable reading code. Keep a chat assistant open alongside any of them for longer explanations.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Is it bad to learn coding with AI?", answer: "Not if you use it to understand rather than to skip understanding. Ask it to explain, quiz you and review your code, and type solutions yourself." },
+      { question: "What is the best free AI coding tool for beginners?", answer: "GitHub Copilot's free tier in VS Code, Replit's free plan in the browser and free chat assistants such as ChatGPT, Claude or Google AI Studio are all good starting points." },
+      { question: "Can I build an app with AI without knowing how to code?", answer: "Yes, with AI app builders, but you will get further and fix problems faster if you learn the basics of the language the app is written in." },
+    ],
+  },
+
+  "no-code-ai-agent-builders": {
+    sections: [
+      {
+        heading: "What a no-code agent builder gives you",
+        paragraphs: [
+          "An AI agent is a model that can use tools: read and send email, look up a CRM record, search documents, update a spreadsheet. No-code builders let you define that agent with instructions, a knowledge base and connected apps instead of code, then run it on a trigger, on a schedule or in a chat. Typical uses are inbox triage, lead research, support answers, meeting follow-ups and data entry.",
+        ],
+      },
+      {
+        heading: "Three styles of builder",
+        paragraphs: [
+          "Assistant-style builders such as Lindy and Relevance AI let you describe the job in plain language and attach tools; they suit operations, sales and support teams. Canvas-style builders such as Gumloop, n8n, Dify, Flowise, Langflow and Stack AI show the agent as a flow of nodes, which gives more control over each step and is easier to debug. Conversational platforms such as Botpress and Vellum focus on chatbots and production LLM apps with testing and versioning.",
+        ],
+      },
+      {
+        heading: "Keeping agents reliable",
+        paragraphs: [
+          "Start with a narrow task and a clear definition of done. Give the agent read access first and add write actions once it behaves well. Require approval before it sends email to customers or changes records, and review run logs regularly. If data must stay in-house, pick a tool you can self-host, such as n8n, Dify, Flowise or Langflow.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can I build an AI agent without coding?", answer: "Yes. Lindy, Relevance AI, Gumloop, Stack AI and Botpress are built for no-code use, and n8n, Dify, Flowise and Langflow offer visual builders with optional code." },
+      { question: "Which no-code AI agent builders are open source?", answer: "Dify, Flowise and Langflow are open source, and n8n is source-available under a fair-code license. All four can be self-hosted." },
+      { question: "What is the difference between an AI agent and a chatbot?", answer: "A chatbot answers in conversation. An agent can also take actions with tools, such as updating a CRM or sending an email, and can run without a chat window on a trigger or schedule." },
+    ],
+  },
+
+  "ai-tools-for-godot": {
+    sections: [
+      {
+        heading: "Using AI with Godot",
+        paragraphs: [
+          "Godot is a free, open-source engine that uses its own scripting language, GDScript, plus C#. AI coding assistants such as Cursor, GitHub Copilot and Claude Code can write and explain GDScript, but models sometimes mix up Godot 3 and Godot 4 syntax. Tell the assistant which version you use, and point it at the official docs when something does not compile.",
+          "A common setup is to open the project folder in an AI editor for scripts while keeping the Godot editor open for scenes and testing. Godot's text-based scene and resource files also let an AI read how nodes are wired together, which helps it give more accurate answers.",
+        ],
+      },
+      {
+        heading: "Assets and content",
+        paragraphs: [
+          "Godot imports glTF/GLB natively, so 3D generators that export GLB, such as Meshy and Tripo, fit well. For 2D, pixel-art and sprite generators can produce tiles and characters to import as textures and sprite sheets. Keep a consistent style by reusing the same prompts or reference images, and check each tool's license for commercial use.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can AI write GDScript?", answer: "Yes. General coding assistants handle GDScript well. State that you use Godot 4, because older Godot 3 examples in training data use different syntax." },
+      { question: "Does Godot have built-in AI features?", answer: "The core engine does not ship an AI assistant. Community plugins and external AI editors fill that gap." },
+      { question: "Which 3D formats should I use for AI-generated models in Godot?", answer: "glTF 2.0 (GLB) is Godot's recommended 3D format and is supported by most AI 3D generators." },
+    ],
+  },
+
+  "prompt-to-app-tools": {
+    sections: [
+      {
+        heading: "How prompt-to-app tools work",
+        paragraphs: [
+          "You describe the app in a chat, the tool generates the code and a live preview, and you keep refining it by asking for changes. Most tools generate a React web app; many add a database, user login and hosting so the result works end to end. Lovable, Bolt and v0 are the best known; Replit's agent builds full-stack apps in many languages; Base44, Create, Dyad, Firebase Studio, Google AI Studio and others offer variations on the same idea.",
+        ],
+      },
+      {
+        heading: "Getting good results",
+        paragraphs: [
+          "Start with a short description of the core screen and one main action, get that working, then add features one at a time. Name the data you need (for example: projects with a title, owner and due date). Ask for small changes rather than rewrites, and use the tool's version history or GitHub sync so you can roll back. When the AI gets stuck in a loop on a bug, describe the exact error and what you expected instead.",
+          "Before choosing, check code export and GitHub sync, how the database and authentication are provided, whether you can use a custom domain, and how credits are counted for each message.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can a prompt-to-app tool build a real product?", answer: "It can build working MVPs, internal tools and small products. Larger apps usually need a developer to review security, performance and data models, often after exporting the code." },
+      { question: "Which prompt-to-app tools let me export code?", answer: "Lovable, Bolt, v0 and Replit let you sync to GitHub or download the code. Dyad is open source and runs locally." },
+      { question: "Do I need to know how to code?", answer: "No to get started, but basic knowledge helps you describe problems precisely and fix issues the AI cannot." },
+    ],
+  },
+
+  "ai-app-builders-with-databases": {
+    sections: [
+      {
+        heading: "Why the database matters",
+        paragraphs: [
+          "Most real apps need to save data: users, orders, posts, settings. AI app builders handle this in two ways. Some connect to an external backend such as Supabase (Postgres) or Firebase and generate the tables, queries and security rules for you. Others include their own built-in database so there is nothing to set up. Built-in is simpler; an external Postgres or Firebase project is easier to keep if you move off the builder later.",
+        ],
+      },
+      {
+        heading: "What to check",
+        paragraphs: [
+          "Security: make sure row-level security or access rules are switched on, so one user cannot read another user's data. Ask the AI to explain the rules it created. Migrations: check whether schema changes are tracked so you can roll back. Ownership: confirm you can access the database directly, export the data and connect other tools to it. Authentication: most builders pair the database with sign-up and login; confirm the providers you need, such as email, Google or magic links.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Which AI app builders use Supabase?", answer: "Lovable and Bolt both offer Supabase integrations for database and authentication. Firebase Studio uses Firebase." },
+      { question: "Is my data safe in an AI-built app?", answer: "Only if access rules are configured correctly. Review the generated security rules or row-level security policies, and test that a second account cannot see the first account's data." },
+      { question: "Can I move my database away from the AI builder?", answer: "If the app uses an external database such as Supabase or Firebase, it stays in your own project. With a built-in database, check whether export is available before you rely on it." },
+    ],
+  },
 };
