@@ -11,6 +11,7 @@ import { guide } from "@/content/guides";
 import { currentYear } from "@/lib/format";
 import { loadBest, requiresFree } from "@/lib/keyword-pages";
 import { faqJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
+import { BEST_GUIDES } from "@/content/best-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +50,8 @@ export default async function BestPageView({ params }: Props) {
   const summaries = apps.map((a) => a.summary);
   const title = titleOf(page.title);
   const criteria = requiresFree(page) ? `${page.criteria} Only products with a confirmed free plan, free use or open-source license are included.` : page.criteria;
-  const faq = summaries.length > 0 ? faqFor(page.title, summaries.map((s) => s.name), criteria) : [];
+  const guideContent = BEST_GUIDES[page.slug];
+  const faq = summaries.length > 0 ? [...faqFor(page.title, summaries.map((s) => s.name), criteria), ...(guideContent?.faq ?? [])] : [];
   const related = (page.related ?? [])
     .map((r) => bestPage(r) ? { href: `/best/${r}`, label: bestPage(r)!.title } : guide(r) ? { href: `/guides/${r}`, label: guide(r)!.title } : null)
     .filter((x): x is { href: string; label: string } => x !== null);
@@ -104,6 +106,17 @@ export default async function BestPageView({ params }: Props) {
             );
           })}
         </ol>
+      )}
+
+      {guideContent && summaries.length > 0 && (
+        <article className="mt-12 max-w-3xl">
+          {guideContent.sections.map((sec) => (
+            <section key={sec.heading} className="mt-8 first:mt-0">
+              <h2 className="text-xl font-semibold tracking-tight">{sec.heading}</h2>
+              {sec.paragraphs.map((p) => <p key={p.slice(0, 40)} className="prose-copy mt-3">{p}</p>)}
+            </section>
+          ))}
+        </article>
       )}
 
       {faq.length > 0 && (
