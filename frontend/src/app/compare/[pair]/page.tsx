@@ -9,6 +9,7 @@ import type { CompareApplication } from "@/lib/api/types";
 import { formatDate, pricingLabel } from "@/lib/format";
 import { loadOrNotFound } from "@/lib/resolve";
 import { itemListJsonLd, pageMetadata } from "@/lib/seo";
+import { isPruned } from "@/lib/pruned";
 import { ApplicationLogo } from "@/components/catalog/application-logo";
 import { BreadcrumbNavigation, Container } from "@/components/layout/page-parts";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: `${names(data.applications)} side by side: pricing, license, supported platforms, self-hosting and ${data.featureMatrix.length} features compared.`,
     path: `/compare/${data.canonicalSlug}`,
-    noindex: !data.isIndexable,
+    noindex: !data.isIndexable || isPruned(`/compare/${data.canonicalSlug}`),
   });
 }
 

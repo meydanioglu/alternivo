@@ -9,6 +9,7 @@ import { ATTRIBUTE_OPTIONS, filtersToQuery, hasActiveFilters, parseFilters, SORT
 import { currentYear, plural, SIGNAL_LABELS } from "@/lib/format";
 import { loadOrNotFound } from "@/lib/resolve";
 import { itemListJsonLd, pageMetadata } from "@/lib/seo";
+import { isPruned } from "@/lib/pruned";
 import { AlternativesIntents } from "@/components/catalog/alternatives-intents";
 import { ApplicationLogo } from "@/components/catalog/application-logo";
 import { platformSummary } from "@/components/catalog/application-card";
@@ -87,7 +88,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     path: base,
     // Filtered/sorted views consolidate to the base URL; paginated pages keep a self-canonical.
     canonical: filtered || outOfRange ? base : page > 1 ? `${base}?page=${page}` : base,
-    noindex: filtered || outOfRange || !data.isIndexable,
+    noindex: filtered || outOfRange || !data.isIndexable || isPruned(base),
   });
 }
 

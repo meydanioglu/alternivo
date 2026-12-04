@@ -7,6 +7,7 @@ import { api } from "@/lib/api/client";
 import { loadBest } from "@/lib/keyword-pages";
 import { urlsetXml, xmlResponse } from "@/lib/sitemap";
 import { solutionIndexable } from "@/lib/solutions";
+import { isPruned } from "@/lib/pruned";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ async function keywordEntries() {
   const pairs = [...new Set(COMPARE_TARGETS.map(([a, b]) => canonicalPair(a, b)))];
   for (const pair of pairs) {
     const path = `/compare/${pair}`;
-    if (listed.has(path)) continue;
+    if (listed.has(path) || isPruned(path)) continue;
     if (await api.compare(pair).then((c) => c.isIndexable, () => false)) entries.push({ path });
   }
   return entries;
@@ -60,6 +61,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ nam
     return new Response("Not found", { status: 404 });
   }
 
-  const entries = await api.sitemap(type);
+  const entries = (await api.sitemap(type)).filter((e) => !isPruned(e.path));
   return xmlResponse(urlsetXml(entries));
 }
