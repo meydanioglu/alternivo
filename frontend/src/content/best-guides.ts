@@ -155,4 +155,166 @@ export const BEST_GUIDES: Record<string, BestGuide> = {
       { question: "How is an internal tool builder different from an AI app builder?", answer: "Internal tool builders focus on secure access to existing company data with permissions and audit logs. AI app builders such as Lovable or Bolt generate a full standalone app, usually customer-facing, from a prompt." },
     ],
   },
+
+  "self-hosted-ai-agent-tools": {
+    sections: [
+      {
+        heading: "Why self-host your AI agents",
+        paragraphs: [
+          "An agent usually holds the keys to your email, CRM, databases and file storage. Self-hosting keeps those credentials, the prompts and every intermediate result on infrastructure you control, which is often a requirement for client work, healthcare, finance or any company with a strict data policy. It also lets the agent reach internal systems that are not exposed to the internet.",
+          "Self-hosting pairs well with local or private model endpoints. Most tools here can call hosted APIs such as OpenAI or Anthropic, but they can also point at a model served by Ollama, vLLM or a private cloud deployment so that no data leaves your network at all.",
+        ],
+      },
+      {
+        heading: "Types of self-hosted agent tools",
+        paragraphs: [
+          "Workflow automation with agent nodes: n8n, Activepieces and Node-RED run scheduled or event-driven workflows where one step can be an AI agent with tools. They fit business process automation.",
+          "LLM app and agent builders: Dify, Flowise and Langflow give you a visual canvas for chaining models, retrieval over your documents and tool calls, and publish the result as an API or chat app. They fit teams building assistants and RAG apps.",
+          "Chat front ends: Open WebUI is a self-hosted chat interface for local and hosted models with document upload and tools, useful as a private ChatGPT-style workspace.",
+          "Browser agents: Browser Use and Skyvern are open-source frameworks that let an AI agent operate a real browser, for sites that have no API.",
+        ],
+      },
+      {
+        heading: "What self-hosting takes",
+        paragraphs: [
+          "Most of these tools ship an official Docker image or Docker Compose file, so a small VPS is enough to start. Plan for a database, backups, HTTPS and updates, and put the admin interface behind authentication. Check each project's license: some are fully open source, while others use fair-code or source-available licenses that restrict reselling the tool as a service.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can I run AI agents without sending data to OpenAI?", answer: "Yes. Self-host the agent tool and connect it to a local model served by Ollama, vLLM or LM Studio, or to a model deployed in your own cloud account. n8n, Dify, Flowise, Langflow and Open WebUI all support local model endpoints." },
+      { question: "What is the easiest self-hosted AI agent tool to set up?", answer: "Tools that ship a single Docker image, such as n8n, Flowise and Open WebUI, can be running on a VPS in minutes. Production use still needs a database, backups and HTTPS." },
+      { question: "Are self-hosted agent tools free?", answer: "The community or open-source editions are free to run on your own server; you pay for hosting and any model API you call. Several projects sell enterprise editions with SSO, audit logs and support." },
+    ],
+  },
+
+  "ai-browser-automation-agents": {
+    sections: [
+      {
+        heading: "What browser agents are good for",
+        paragraphs: [
+          "Browser agents control a real web browser: they read the page, click, type, fill forms and move between tabs to reach a goal you describe. They are useful when a website has no API, such as supplier portals, government forms, legacy admin panels or research across many sites. Unlike traditional scripts, they adapt when a button moves or a layout changes.",
+          "They are slower and less predictable than an API call, so the best use is for tasks that are repetitive for a person but too irregular for a fixed script.",
+        ],
+      },
+      {
+        heading: "Developer frameworks vs ready-made agents",
+        paragraphs: [
+          "Browser Use and Skyvern are open-source frameworks you run yourself and connect to the model of your choice; you write the task and they drive a Chromium browser. Browserbase provides hosted headless browsers that agents and scripts can connect to, handling scale, sessions and stealth so you do not run browser servers yourself.",
+          "Manus, MultiOn and Perplexity's Comet browser are ready-made agents for end users: you type a goal and the agent works through it. Bardeen sits in between, as a browser extension that automates scraping and repetitive web tasks without code.",
+        ],
+      },
+      {
+        heading: "Things to check before you automate",
+        paragraphs: [
+          "Read the site's terms of service, since some forbid automated access. Keep a human approval step before anything that pays, submits or deletes. Watch for logins and two-factor prompts, which agents should hand back to you rather than handle themselves. And log every run so you can see what the agent did when a result looks wrong.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "What is the difference between a browser agent and Selenium or Playwright?", answer: "Selenium and Playwright run scripts you write step by step, which break when a page changes. A browser agent uses an AI model to decide each action from a goal, so it adapts to layout changes but is slower and less deterministic. Many agents use Playwright under the hood." },
+      { question: "Are there open-source AI browser agents?", answer: "Yes. Browser Use and Skyvern are open source and can be self-hosted with your own model API key or a local model." },
+      { question: "Can browser agents log in to websites?", answer: "They can use a browser session you are already signed in to, or credentials you configure. For safety, keep passwords in a secrets manager and have the agent pause for two-factor codes instead of handling them itself." },
+    ],
+  },
+
+  "ai-coding-platforms-with-hosting": {
+    sections: [
+      {
+        heading: "Build and deploy in one place",
+        paragraphs: [
+          "These platforms generate an app from your prompts and also put it online, so you get a shareable URL without setting up a server, domain or deployment pipeline. That makes them the quickest route from idea to a working prototype, an internal tool or a small product you can show users.",
+          "The trade-off is lock-in. Check whether you can export the code, connect your own GitHub repository, use a custom domain and move the database if you outgrow the platform.",
+        ],
+      },
+      {
+        heading: "What to compare",
+        paragraphs: [
+          "Stack: Lovable, Bolt and v0 generate JavaScript web apps (typically React), and v0 deploys to Vercel. Replit supports many languages and full back ends. Firebase Studio is built around Google's Firebase services. Backend and data: whether a database and authentication are built in or connected through a service such as Supabase or Firebase. Code access: whether you can edit the code directly, sync to GitHub and continue in your own editor. Pricing: most charge by messages or credits for AI generation plus usage for hosting, so a busy app can cost more than the build itself.",
+        ],
+      },
+      {
+        heading: "Which platform fits",
+        paragraphs: [
+          "Replit suits developers and learners who want a full cloud IDE with an agent and one-click deployment for any language. Lovable and Bolt suit founders and designers building web apps from chat, with GitHub sync for handing off to developers. v0 fits teams already on Next.js and Vercel. Base44 and Hostinger Horizons aim at non-developers who want a hosted app or site with as little setup as possible. Firebase Studio fits projects that will rely on Firebase for auth and data.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can I use my own domain with AI app builders?", answer: "Most hosting AI builders support custom domains, usually on paid plans. Check the platform's current plan page before you launch." },
+      { question: "Can I export the code an AI platform generates?", answer: "Replit, Lovable, Bolt and v0 let you access the code and sync or download it. Some no-code oriented builders keep the app on their platform, so check export options before investing in a large project." },
+      { question: "Are these platforms good for production apps?", answer: "They are well suited to prototypes, internal tools and early products. For apps with many users or strict requirements, teams often export the code and move to their own infrastructure once the product is proven." },
+    ],
+  },
+
+  "vscode-ai-extensions": {
+    sections: [
+      {
+        heading: "Types of VS Code AI extensions",
+        paragraphs: [
+          "Completion and chat assistants such as GitHub Copilot, Tabnine, Amazon Q Developer, Gemini Code Assist, Augment Code and Sourcegraph Cody suggest code as you type and answer questions about your project in a side panel. They are tied to a vendor account and usually have a free tier and paid plans.",
+          "Agent extensions such as Cline, Roo Code and Kilo Code go further: they plan a task, edit several files, run terminal commands and show each change as a diff for you to approve. They are open source and bring-your-own-key, so you choose and pay the model provider. Continue sits between the two, an open-source assistant for chat and autocomplete with configurable models, including local ones.",
+        ],
+      },
+      {
+        heading: "How to choose",
+        paragraphs: [
+          "If your company already uses GitHub, AWS or Google Cloud, the matching assistant (Copilot, Amazon Q or Gemini Code Assist) is often the easiest to approve because it fits existing accounts and policies. If you want the most capable agent and control over which model runs, try Cline, Roo Code or Kilo Code with your own API key. If code must not leave your machine, use Continue or an agent extension with a local model. Augment Code and Sourcegraph Cody focus on understanding very large codebases.",
+          "You can install more than one, but disable overlapping inline completions so two extensions do not fight over the same suggestion.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "What is the best free AI extension for VS Code?", answer: "GitHub Copilot has a free tier, and Cline, Roo Code, Kilo Code and Continue are free and open source; with those you pay only for the model API you connect, or nothing with a local model." },
+      { question: "Can VS Code AI extensions run local models?", answer: "Continue, Cline, Roo Code and Kilo Code can connect to Ollama or LM Studio running on your machine. Vendor assistants such as Copilot use their own cloud models." },
+      { question: "Do I need Cursor if I use VS Code extensions?", answer: "No. Cursor bundles AI into a VS Code fork, but VS Code with Copilot or an agent extension covers most of the same workflow. The choice comes down to which agent and pricing you prefer." },
+    ],
+  },
+
+  "ai-tools-for-html5-games": {
+    sections: [
+      {
+        heading: "Two ways to make an HTML5 game with AI",
+        paragraphs: [
+          "The first is to use an HTML5 engine and let an AI coding assistant write the code. Phaser is a popular open-source JavaScript framework for 2D browser games, and assistants such as Cursor, GitHub Copilot and Claude Code know its API well, so you can describe a mechanic and get working code to adjust. GDevelop and Construct 3 are visual engines that export HTML5 builds, for people who prefer events and behaviours to writing code.",
+          "The second is a prompt-to-game tool such as Rosebud AI or Websim, which generates a playable browser game from a description and hosts it for you. That is faster for a prototype or a game jam idea, but gives you less control over structure and performance than building in an engine.",
+        ],
+      },
+      {
+        heading: "Tips for shipping a browser game",
+        paragraphs: [
+          "Keep assets small and compressed so the game loads quickly on mobile networks. Test on phones early, since touch controls and screen sizes change the design. Ask the AI assistant to keep game state, input and rendering in separate modules so later changes stay manageable. HTML5 builds can be hosted on any static host, uploaded to portals such as itch.io, or wrapped as desktop and mobile apps.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can AI write a complete HTML5 game?", answer: "AI can generate a small, complete game in one go, and prompt-to-game tools do exactly that. For anything larger, it works best as an assistant: you design the game and it writes and fixes the code piece by piece." },
+      { question: "Which engine is best for HTML5 games with AI help?", answer: "Phaser pairs well with AI coding assistants because it is plain JavaScript with lots of public examples. GDevelop and Construct 3 suit people who prefer no-code visual logic and export to HTML5." },
+      { question: "Where can I publish an HTML5 game?", answer: "Any static web host works, as do game portals such as itch.io. Some prompt-to-game tools host the game and give you a share link directly." },
+    ],
+  },
+
+  "ai-tools-for-unity-game-development": {
+    sections: [
+      {
+        heading: "Where AI helps in a Unity project",
+        paragraphs: [
+          "Code: Unity uses C#, and AI assistants such as Cursor, GitHub Copilot and Claude Code can write MonoBehaviours, editor tools and shaders, explain errors and refactor scripts. Open your project folder in the AI editor so it can read related scripts, and keep Unity open to test each change.",
+          "Assets: 3D generators such as Meshy and Tripo turn text or images into models exported as FBX, GLB or OBJ, which Unity imports directly. Scenario and Layer generate 2D art and textures in a consistent style trained on your own references. Characters: Inworld AI provides AI-driven characters with dialogue and memory through a Unity SDK.",
+          "Unity itself also ships AI features in the editor. Check what your Unity plan includes before adding separate tools.",
+        ],
+      },
+      {
+        heading: "Practical advice",
+        paragraphs: [
+          "Generated 3D models often need cleanup: check polygon counts, UVs and scale before using them in a game, and retopologise hero assets. Keep generated art consistent by training or prompting with a fixed style guide. Read each generator's terms on commercial use, and use version control so you can roll back AI-written code that breaks something.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Can AI write C# scripts for Unity?", answer: "Yes. General coding assistants such as Cursor, GitHub Copilot and Claude Code handle Unity C# well, including MonoBehaviours, ScriptableObjects and editor scripts." },
+      { question: "Which AI 3D model generators work with Unity?", answer: "Meshy and Tripo export standard formats such as FBX, GLB and OBJ that Unity imports. Generated meshes usually need some cleanup for game use." },
+      { question: "Can I use AI-generated assets commercially in a Unity game?", answer: "It depends on each tool's terms and your plan. Many generators grant commercial rights on paid plans; read the license before shipping." },
+    ],
+  },
 };
